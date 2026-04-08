@@ -70,5 +70,5 @@ Keep the decompiled project around; you'll reference it all the time. Don't edit
 
 ## What Next?
 
-- [Core Concepts](Core-Concepts); how the decompiled code connects to modding
-- [Modding Techniques](Modding-Techniques); put what you've learned into practice
+- [Core Concepts](Core-Concepts) - how the decompiled code connects to modding
+- [Modding Techniques](Modding-Techniques) - put what you've learned into practice

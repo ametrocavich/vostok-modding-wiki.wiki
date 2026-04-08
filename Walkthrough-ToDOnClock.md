@@ -167,5 +167,5 @@ Without ImmersiveXP? Chain is just ToDOnClock → Vanilla. Works the same way.
 
 ## What Next?
 
-- [Compatibility Guide](Compatibility-Guide); the full picture on compatible mods
-- [Publishing](Publishing); get it on ModWorkshop
+- [Compatibility Guide](Compatibility-Guide) - the full picture on compatible mods
+- [Publishing](Publishing) - get it on ModWorkshop

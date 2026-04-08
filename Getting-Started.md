@@ -1,6 +1,6 @@
 # Getting Started
 
-This gets you from nothing to running mods in about 5 minutes.
+This is the quick version. Nothing complicated here, just a few files in the right places and you're modding.
 
 ## What You Need
 

@@ -1,6 +1,6 @@
 # Core Concepts
 
-Understanding these five things will save you a ton of headaches. This is how Godot modding actually works under the hood.
+Don't worry, this isn't as complicated as it looks. There are really just five ideas you need to get, and once they click, the rest of modding makes sense.
 
 ## The `res://` Virtual Filesystem
 
@@ -18,21 +18,22 @@ Game's res://                     Mod's res://
 └── ...
 ```
 
-## PCK and ZIP Resource Packs
+## Mod Archives: Just Use ZIP
 
-Godot supports two archive formats:
+A common question people have is "do I need to package my mod as a PCK file? Won't that make it huge?" Nope. **You do not need PCK files.** Regular `.zip` files work great and are what almost every Vostok mod uses.
 
-| Format | Notes |
+| Format | When to use it |
 |--------|-------|
-| `.pck` | Godot's native format. Uncompressed, fast. Needs Godot tools to make. |
-| `.zip` / `.vmz` | Standard zip. Compressed. Easy to create and inspect. `.vmz` is just a renamed `.zip`; it's the community convention for Vostok mods. |
+| `.zip` / `.vmz` | **This is what you want.** Standard zip, compressed, small, easy to make and inspect. `.vmz` is just a renamed `.zip` (community convention). |
+| `.pck` | Godot's native binary format. You *can* use it, but there's rarely a reason to. It's uncompressed (bigger files) and you need Godot's export tools to create one. |
 
-The mod loader uses `ProjectSettings.load_resource_pack(path)` to mount these. Once mounted, their contents become part of `res://`.
+A script-only mod might be 5-50 KB as a zip. Even mods with custom scenes and textures are usually well under a megabyte. You're just zipping up some text files and maybe a few resources.
 
-Some things to know:
-- Resource packs **can't be unloaded** at runtime; you have to restart the game
-- If loading fails, there's no error thrown; the call just silently returns `false`
-- PCK files from Godot 3 aren't compatible with Godot 4
+The mod loader uses `ProjectSettings.load_resource_pack(path)` to mount these. Once mounted, their contents become part of `res://`. Both formats work identically at runtime.
+
+A few things to be aware of:
+- Resource packs can't be unloaded at runtime, so removing a mod means restarting the game
+- If loading fails, the call silently returns `false` (no error message)
 - Load order matters: if two packs have the same file, the last one loaded wins
 
 ## `take_over_path()`: Script Replacement
@@ -100,5 +101,5 @@ Here's what happens when you launch the game with mods:
 
 ## What Next?
 
-- [Mod Structure](Mod-Structure); the `mod.txt` format and how to package your mod
-- [Modding Techniques](Modding-Techniques); putting these concepts to work
+- [Mod Structure](Mod-Structure) - the `mod.txt` format and how to package your mod
+- [Modding Techniques](Modding-Techniques) - putting these concepts to work

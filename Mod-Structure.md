@@ -1,6 +1,6 @@
 # Mod Structure & mod.txt
 
-How to organize your mod, what goes in `mod.txt`, and how to package everything correctly.
+A mod is just a zip file with a config file and your scripts. That's really all there is to it. This page covers how to lay things out so the mod loader finds everything.
 
 ## File Layout
 
@@ -83,9 +83,11 @@ If your mod doesn't show up in the launcher, this is almost always why.
 
 | Format | Notes |
 |--------|-------|
-| `.zip` | Standard. Must use forward-slash paths internally |
-| `.vmz` | Just a renamed `.zip`. Community convention |
-| `.pck` | Mounted silently; no mod.txt parsing, no autoloads, no UI |
+| `.zip` | The standard. Just right-click your files and compress them. Must use forward-slash paths internally |
+| `.vmz` | Literally just a `.zip` with a different extension. Community convention for Vostok mods |
+| `.pck` | Godot's binary format. Overkill for most mods. Gets mounted silently with no mod.txt parsing, no autoloads, no launcher UI |
+
+Most mods are tiny. A script-only mod zips down to a few KB. Even mods with scenes and assets are usually under a megabyte. You don't need any special export tools, just zip your files and go.
 
 ### The backslash bug
 
@@ -107,5 +109,5 @@ For full testing: zip → drop in `mods/` → launch → check `modloader_confli
 
 ## What Next?
 
-- [Modding Techniques](Modding-Techniques); the three patterns for building mods
-- [Compatibility Guide](Compatibility-Guide); playing nice with other mods
+- [Modding Techniques](Modding-Techniques) - the three patterns for building mods
+- [Compatibility Guide](Compatibility-Guide) - playing nice with other mods

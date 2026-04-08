@@ -1,6 +1,6 @@
 # Modding Techniques
 
-Three core techniques. Most mods use a mix of them.
+There are really only three things you can do, and they're all pretty straightforward once you see them in action. Most mods combine a couple of these.
 
 ## Technique 1: Replacing Assets
 
@@ -214,6 +214,6 @@ Most real mods mix these. The [Item Spawner walkthrough](Walkthrough-Item-Spawne
 
 ## What Next?
 
-- [Compatibility Guide](Compatibility-Guide); make your overrides play nice
-- [Walkthrough: Item Spawner](Walkthrough-Item-Spawner); autoloads in action
-- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock); override chaining in action
+- [Compatibility Guide](Compatibility-Guide) - make your overrides play nice
+- [Walkthrough: Item Spawner](Walkthrough-Item-Spawner) - autoloads in action
+- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) - override chaining in action

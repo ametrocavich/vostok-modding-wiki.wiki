@@ -1,6 +1,6 @@
 # Compatibility Guide
 
-The game is in Early Access and the mod scene is growing fast. This page is about writing mods that coexist with other mods and don't explode when the game updates.
+This page will save you (and your users) a lot of headaches. Since the game is in Early Access and the mod scene keeps growing, it's worth knowing how to write mods that play nice with others and don't break every time the game updates.
 
 ## The Conflict Report
 
@@ -150,5 +150,5 @@ ItemSpawner uses a scene-based autoload and doesn't override any game scripts, s
 
 ## What Next?
 
-- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock); override chaining in practice
-- [Troubleshooting](Troubleshooting); when things go sideways
+- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) - override chaining in practice
+- [Troubleshooting](Troubleshooting) - when things go sideways

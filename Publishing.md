@@ -72,4 +72,4 @@ Nobody reads walls of text, but the people who need this info really need it.
 
 ## What Next?
 
-- [Troubleshooting](Troubleshooting); common issues and fixes
+- [Troubleshooting](Troubleshooting) - common issues and fixes

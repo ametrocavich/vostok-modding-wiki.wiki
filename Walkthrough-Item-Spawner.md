@@ -204,5 +204,5 @@ func _safe_call(obj, method_name: String, args: Array = []) -> Variant:
 
 ## What Next?
 
-- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock); script override chaining example
-- [Publishing](Publishing); get your mod on ModWorkshop
+- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) - script override chaining example
+- [Publishing](Publishing) - get your mod on ModWorkshop

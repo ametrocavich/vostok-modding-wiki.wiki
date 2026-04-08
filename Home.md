@@ -1,10 +1,12 @@
 # Road to Vostok Modding Wiki
 
-Hey, welcome. This wiki is here to help you mod Road to Vostok using the Metro Mod Loader.
+Hey, welcome! If you've been curious about modding Road to Vostok, you're in the right place.
 
-RTV runs on the Godot Engine, and the dev has said he'll never encrypt the game or block modding. That's awesome; it means we can do a lot with it. This wiki goes from zero to published mod, covering the stuff that actually trips people up along the way.
+RTV runs on the Godot Engine, and the dev has said he'll never encrypt the game or block modding. The community has taken that and run with it. This wiki is here to help you join in, whether you've never modded anything before or you're an experienced Godot developer.
 
-If you can write basic GDScript (or you're down to learn), you can make mods. If you just want to install mods and play, [Getting Started](Getting-Started) has you covered in about 5 minutes.
+**Just want to play with mods?** [Getting Started](Getting-Started) has you set up in about 5 minutes. Download, drop files in a folder, play.
+
+**Want to make mods?** A basic mod is just a zip file with a text config and a GDScript file. Seriously, that's it. No special tools required, no massive builds, no SDK. You can have your first working mod in an afternoon.
 
 ---
 
@@ -51,7 +53,7 @@ This wiki focuses on the Metro Mod Loader, but huge credit goes to [VostokMods b
 
 ## Community
 
-- [ModWorkshop; Road to Vostok](https://modworkshop.net/g/road-to-vostok) - browse and publish mods
+- [ModWorkshop for Road to Vostok](https://modworkshop.net/g/road-to-vostok) - browse and publish mods
 - [VostokMods GitHub](https://github.com/Ryhon0/VostokMods) - the original mod loader
 - [Godot Docs](https://docs.godotengine.org/en/stable/) - official engine documentation
 - [GDRE Tools](https://github.com/GDRETools/gdsdecomp) - decompile the game

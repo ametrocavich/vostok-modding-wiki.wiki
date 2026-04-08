@@ -1,5 +1,7 @@
 # Troubleshooting & FAQ
 
+Something not working? Don't panic, most mod issues come down to a handful of common causes. Start here.
+
 ## Common Problems
 
 ### Mod doesn't show up in the launcher
@@ -72,6 +74,12 @@ Windows tools sometimes write `mods\MyMod\Main.gd` instead of `mods/MyMod/Main.g
 
 ## FAQ
 
+### Do I need to make a PCK file? Won't that be huge?
+
+Nope! You don't need PCK at all. Just use a regular `.zip` file (or rename it to `.vmz`). That's what almost every Vostok mod uses. A typical script mod is a few KB zipped. Even mods with custom scenes are usually well under a megabyte. No special tools needed, just right-click and compress.
+
+PCK is Godot's native binary format and it *works*, but it's uncompressed (so actually bigger than zip) and requires Godot's export tools to create. There's really no reason to use it for most mods.
+
 ### Can I use class_name in my scripts?
 
 In your own mod scripts, yes; but know that `class_name` scripts can only be overridden once in Godot 4 ([bug #83542](https://github.com/godotengine/godot/issues/83542)). If you give your scripts a `class_name`, other mods can't override them.
@@ -121,5 +129,5 @@ print(weapon.resource_path)
 
 ## What Next?
 
-- [Tools & Resources](Tools-and-Resources); downloads and links
-- [Decompiling the Game](Decompiling-the-Game); dig into game code
+- [Tools & Resources](Tools-and-Resources) - downloads and links
+- [Decompiling the Game](Decompiling-the-Game) - dig into game code
