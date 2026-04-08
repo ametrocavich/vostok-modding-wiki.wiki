@@ -1,121 +1,75 @@
 # Publishing Your Mod
 
-Once your mod works, here's how to get it on ModWorkshop and set up automatic updates.
+Your mod works. Time to get it out there.
 
----
+## Before You Upload
 
-## Packaging Checklist
+Quick sanity check:
 
-Before uploading, verify:
-
-- [ ] `mod.txt` is at the **root** of the archive (not nested in a subfolder)
-- [ ] `name`, `id`, and `version` fields are set
-- [ ] Archive uses **forward-slash** paths (not Windows backslashes)
-- [ ] No leftover debug `print()` statements spamming the log
-- [ ] Tested with the mod loader's compatibility analyzer (no critical warnings)
+- [ ] `mod.txt` is at the root of the archive (not nested in a folder)
+- [ ] `name`, `id`, and `version` are set
+- [ ] Archive uses forward-slash paths (not Windows backslashes)
+- [ ] No leftover debug `print()` spam in the log
+- [ ] Ran the compatibility analyzer — no critical warnings
 - [ ] Tested with at least one other popular mod installed
-- [ ] Archive is `.vmz` or `.zip` format
-
----
+- [ ] Archive is `.vmz` or `.zip`
 
 ## Uploading to ModWorkshop
 
 1. Go to [ModWorkshop](https://modworkshop.net) and log in
 2. Click **Upload Mod**
-3. Fill in:
-   - **Name** — your mod's display name
-   - **Description** — what it does, known compatibility notes
-   - **Game** — select "Road to Vostok"
-   - **Category** — choose the most appropriate one
+3. Fill in the name, description, select "Road to Vostok" as the game, pick a category
 4. Submit the mod page
+5. Edit it, go to **Downloads & Updates**, upload your archive
+6. In **Dependencies & Instructions**, select the **"VostokMods .ZIP"** template
+7. Publish
 
-### Adding the download
+## Auto-Updates
 
-1. Edit your mod page
-2. Go to **Downloads & Updates**
-3. Upload your `.vmz` or `.zip` file
-4. In **Dependencies & Instructions**, select the **"VostokMods .ZIP"** template
-5. Click **Publish Mod**
+The mod loader can check ModWorkshop for newer versions and offer downloads. To hook this up:
 
----
-
-## Setting Up Auto-Updates
-
-The mod loader can automatically download updates from ModWorkshop. To enable this for your mod:
-
-### 1. Find your ModWorkshop ID
-
-Go to your mod's edit page on ModWorkshop. The URL looks like:
+Find your ModWorkshop ID — it's the number in your mod's URL:
 ```
 https://modworkshop.net/mod/55672/edit
+                            ^^^^^
 ```
-The number (`55672`) is your mod ID.
 
-### 2. Add the updates section to mod.txt
-
+Add it to `mod.txt`:
 ```ini
-[mod]
-name="My Mod"
-id="my-mod"
-version="1.0.0"
-
 [updates]
 modworkshop=55672
 ```
 
-### 3. How it works
+Auto-updates are disabled by default in the mod loader — users opt in by enabling them. When enabled, the loader compares your `mod.txt` version against what's on ModWorkshop and downloads updates if there's a newer one.
 
-When a user has auto-updates enabled, the mod loader:
-1. Reads your `version` field from `mod.txt`
-2. Checks ModWorkshop's API for the latest version
-3. If the version on ModWorkshop is newer, downloads and replaces the local archive
-4. Keeps a `.bak` copy of the old archive temporarily
+## Pushing Updates
 
-### 4. Pushing an update
+1. Bump `version` in `mod.txt` (e.g., `1.0.0` → `1.1.0`)
+2. Re-zip
+3. Upload the new version on ModWorkshop under **Downloads & Updates**
+4. Click the radio button next to the latest version to make it active
+5. Set the version name via the gear menu to match your `mod.txt` version
 
-1. Bump the `version` in your `mod.txt` (e.g., `1.0.0` → `1.1.0`)
-2. Re-package your mod archive
-3. On ModWorkshop, go to **Downloads & Updates**
-4. Upload the new version
-5. Click the **radio button** next to the latest version to make it active
-6. Set the version name via the **gear menu** to match your `mod.txt` version
+Keep the ModWorkshop version string in sync with your `mod.txt` version — a mismatch causes unnecessary downloads.
 
-The version in ModWorkshop's "Downloads & Updates" must match the `version` field in your `mod.txt`. A mismatch triggers unnecessary downloads.
+## Versioning
 
----
-
-## Versioning Best Practices
-
-Use [Semantic Versioning](https://semver.org/):
+[Semantic Versioning](https://semver.org/) keeps things sane:
 
 ```
-MAJOR.MINOR.PATCH
-
 1.0.0 → 1.0.1   Bug fix
-1.0.0 → 1.1.0   New feature, backwards compatible
+1.0.0 → 1.1.0   New feature
 1.0.0 → 2.0.0   Breaking change
 ```
 
-**For EA-driven updates** (your mod broke because the game updated, not because you added features), bump the PATCH version and note the game version in your changelog:
+When a game update breaks your mod and you just need to fix compatibility, bump the patch version and note the game build in your changelog: `1.0.1 — Updated for RTV Demo build 2025.03.15`
 
-```
-1.0.1 — Updated for RTV Demo build 2025.03.15
-```
+## Write a Decent Description
 
----
+Your ModWorkshop page should cover: what the mod does (one sentence), how to use it (controls, config), compatibility (what works, what doesn't), which game version you tested against, and a reminder that users need the mod loader.
 
-## Writing a Good Description
+Nobody reads walls of text, but the people who need this info really need it.
 
-Your ModWorkshop description should include:
+## What Next?
 
-1. **What the mod does** — one sentence
-2. **How to use it** — controls, configuration
-3. **Compatibility** — known compatible/incompatible mods
-4. **Game version tested** — which build you verified against
-5. **Installation** — remind users they need the mod loader
-
----
-
-## Next Steps
-
-- [Troubleshooting](Troubleshooting) — common issues and how to fix them
+- [Troubleshooting](Troubleshooting) — common issues and fixes

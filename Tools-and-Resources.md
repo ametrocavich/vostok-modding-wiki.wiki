@@ -1,77 +1,71 @@
 # Tools & Resources
 
-Everything you need to decompile, create, test, and publish Vostok mods.
+Everything you need to decompile, build, test, and publish Vostok mods.
 
----
+## Tools
 
-## Essential Tools
+**Mod Loader**
+- **Metro Mod Loader** — the community mod loader this wiki covers
 
-### Mod Loader
-- **Metro Mod Loader** (RTV Community Mod Loader) — the mod loader this wiki documents
+**Decompiling**
+- [GDRE Tools / gdsdecomp](https://github.com/GDRETools/gdsdecomp) — GUI tool to decompile Godot games. Supports 2.x through 4.x
+- [GodotPckTool](https://github.com/hhyyrylainen/GodotPckTool) — CLI tool for extracting and inspecting PCK files
 
-### Decompiling
-- **[GDRE Tools / gdsdecomp](https://github.com/GDRETools/gdsdecomp)** — GUI tool to decompile Godot games (extract + recover GDScript source). Supports Godot 2.x–4.x
-- **[GodotPckTool](https://github.com/hhyyrylainen/GodotPckTool)** — CLI tool to extract/inspect PCK files
+**Assets**
+- [ModZipExporter](https://github.com/Ryhon0/ModZipExporter) — Godot plugin to export mod archives with properly imported assets
+- [Godot PCK Explorer](https://dmitriysalnikov.itch.io/godot-pck-explorer) — browse and extract PCK contents without the editor
 
-### Asset Tools
-- **[ModZipExporter](https://github.com/Ryhon0/ModZipExporter)** — Godot plugin to export mod archives with properly imported assets
-- **[Godot PCK Explorer](https://dmitriysalnikov.itch.io/godot-pck-explorer)** — View, extract, and edit PCK contents without the Godot editor
+**Development**
+- [Godot Engine](https://godotengine.org/download/) — match the game's version (check GDRE Tools' output; as of early 2026 it's 4.6.1)
+- [VS Code](https://code.visualstudio.com/) with the [GDScript extension](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools) — syntax highlighting and autocomplete
+- [7-Zip](https://www.7-zip.org/) — creates ZIPs with forward-slash paths (avoids the backslash bug)
 
-### Development
-- **[Godot Engine 4.6.1](https://godotengine.org/download/)** — Match the game's engine version for opening decompiled projects
-- **[VS Code](https://code.visualstudio.com/)** with the [GDScript extension](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools) — code editor with syntax highlighting and autocomplete
-- **[7-Zip](https://www.7-zip.org/)** — archive tool that writes forward-slash paths (avoids the backslash bug)
+**Publishing**
+- [ModWorkshop](https://modworkshop.net) — where Vostok mods live
 
-### Publishing
-- **[ModWorkshop](https://modworkshop.net)** — the platform for publishing and distributing Vostok mods
+## Godot Docs Worth Bookmarking
 
----
+- [GDScript Reference](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html) — language basics
+- [GDScript Style Guide](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html) — naming conventions
+- [Exporting Packs, Patches, and Mods](https://docs.godotengine.org/en/stable/tutorials/export/exporting_pcks.html) — official modding docs
+- [Runtime File Loading](https://docs.godotengine.org/en/stable/tutorials/io/runtime_file_loading_and_saving.html) — loading resources at runtime
+- [ResourceLoader API](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) — what's behind `load()` and `preload()`
+- [Using Signals](https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html) — Godot's event system
 
-## Reference Documentation
+## Other Modding References
 
-### Godot Engine
-- **[GDScript Reference](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html)** — language syntax, types, keywords
-- **[GDScript Style Guide](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html)** — naming conventions, formatting
-- **[Exporting Packs, Patches, and Mods](https://docs.godotengine.org/en/stable/tutorials/export/exporting_pcks.html)** — official Godot modding docs
-- **[Runtime File Loading](https://docs.godotengine.org/en/stable/tutorials/io/runtime_file_loading_and_saving.html)** — loading resources at runtime
-- **[ResourceLoader API](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html)** — the class behind `load()` and `preload()`
-- **[Using Signals](https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html)** — Godot's event system
+- [Godot Mod Loader Wiki](https://wiki.godotmodding.com/) — different loader, but the GDScript techniques translate
+- [VostokMods Wiki](https://github.com/Ryhon0/VostokMods/wiki) — documentation for the original Vostok mod loader by Ryhon0
 
-### Godot Modding Community
-- **[Godot Mod Loader Wiki](https://wiki.godotmodding.com/)** — docs for a different mod loader, but the GDScript techniques are broadly applicable
-- **[VostokMods Wiki](https://github.com/Ryhon0/VostokMods/wiki)** — the original Vostok mod loader documentation (by Ryhon0)
+## Known Godot Bugs
 
-### Known Godot Bugs Affecting Modding
-- **[#83542 — take_over_path + class_name](https://github.com/godotengine/godot/issues/83542)** — scripts with `class_name` can only be overridden once
-- **[Godot Mod Loader #338](https://github.com/GodotModding/godot-mod-loader/issues/338)** — related discussion on class_name limitations
+- [#83542 — take_over_path + class_name](https://github.com/godotengine/godot/issues/83542) — scripts with `class_name` can only be overridden once. This is the big one.
+- [Godot Mod Loader #338](https://github.com/GodotModding/godot-mod-loader/issues/338) — related discussion on class_name limitations
 
----
+## File Paths
 
-## Important File Paths
-
-### Game Installation
+### Game Install
 ```
 C:\Program Files (x86)\Steam\steamapps\common\Road to Vostok Demo\
-├── Road to Vostok Demo.pck    ← game data to decompile
-├── Road to Vostok Demo.exe    ← game executable
-├── override.cfg               ← mod loader config (you place this)
+├── Road to Vostok Demo.pck    ← decompile this
+├── Road to Vostok Demo.exe
+├── override.cfg               ← mod loader config (you put this here)
 └── mods/                      ← mod archives go here
 ```
 
 ### User Data
 ```
 %AppData%\Road to Vostok Demo\
-├── modloader.gd               ← mod loader script (you place this)
-├── mod_config.cfg              ← mod enable/disable settings (auto-generated)
+├── modloader.gd               ← mod loader script (you put this here)
+├── mod_config.cfg              ← which mods are enabled (auto-generated)
 ├── modloader_conflicts.txt     ← compatibility report (auto-generated)
 └── logs/
-    └── godot.log              ← game log with print() output
+    └── godot.log              ← print() output and errors
 ```
 
----
+## Quick Reference
 
-## Quick Reference: mod.txt Template
-
+### mod.txt template
 ```ini
 [mod]
 name="My Mod Name"
@@ -86,8 +80,7 @@ MyModMain="res://mods/MyMod/Main.gd"
 modworkshop=12345
 ```
 
-## Quick Reference: Override Pattern
-
+### Override pattern
 ```gdscript
 # Main.gd (autoload)
 extends Node
@@ -109,17 +102,14 @@ extends "res://Scripts/OriginalScript.gd"
 
 func _ready():
     super()
-    # Your additions here
+    # your stuff
 
 func some_game_method():
     super()
-    # Your modifications here
+    # your modifications
 ```
-
----
 
 ## Community
 
-- **ModWorkshop** — browse and download existing mods for inspiration
-- **VostokMods Discord** — community discussion and mod support
-- **Road to Vostok Steam Community** — general game discussion and mod sharing
+- **ModWorkshop** — browse existing mods for inspiration
+- **Road to Vostok Steam Community** — general game and mod discussion

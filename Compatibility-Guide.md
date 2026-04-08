@@ -1,191 +1,154 @@
 # Compatibility Guide
 
-Road to Vostok is in Early Access, and the modding community is growing fast. This page covers how to write mods that coexist with other mods and survive game updates.
+The game is in Early Access and the mod scene is growing fast. This page is about writing mods that coexist with other mods and don't explode when the game updates.
 
----
+## The Conflict Report
 
-## The Compatibility Report
-
-Every time you launch the game, the mod loader writes a full analysis to:
+Every time you launch, the mod loader writes a full analysis to:
 
 ```
 %AppData%\Road to Vostok Demo\modloader_conflicts.txt
 ```
 
-**Always check this file when testing.** It tells you exactly what's conflicting and why. Here's what each message means:
+Always check this when testing. Here's what the messages mean:
 
-### CONFLICT
-Two mods shipped the same file at the same `res://` path. The last-loaded mod wins. Fix: adjust priorities so the right mod wins, or rename your files.
+**CONFLICT** — Two mods have the same file at the same `res://` path. Last-loaded wins. Fix it by adjusting priorities or renaming your files.
 
-### SCRIPT CONFLICT (Critical)
-Two mods both call `take_over_path()` on the same game script. Only one version will be active — this is a **hard incompatibility**. The mods need to be coordinated by their authors.
+**SCRIPT CONFLICT** (critical) — Two mods both call `take_over_path()` on the same script. Only one can win. The mod authors need to coordinate.
 
-### CHAIN OK
-Multiple mods override the same script, and they all call `super()` correctly. The override chain is working — each mod's code runs in order. This is the ideal state.
+**CHAIN OK** — Multiple mods override the same script and they all call `super()` properly. The chain is working. This is the good one.
 
-### CHAIN BROKEN (Critical)
-A mod in the override chain skips `super()` in a lifecycle method. Every mod earlier in the chain has its code silently dropped. The offending mod needs to add `super()` calls.
+**CHAIN BROKEN** (critical) — Someone in the chain skipped `super()` in a lifecycle method, silently killing every mod below them. The offending mod needs to add `super()` calls.
 
-### DATABASE OVERRIDE (Critical)
-A mod replaced `Database.gd`, which preloads every item and scene path. This can break other mods' scene overrides because `Database.gd` caches paths at parse time before other mods mount.
+**DATABASE OVERRIDE** (critical) — A mod replaced `Database.gd`. This preloads every item and scene path, so it can break other mods' scene overrides because paths get cached before those mods mount.
 
-### OVERHAUL
-A mod overrides 5+ core scripts. Expected for large content mods (like ImmersiveXP), but almost certainly incompatible with other overhaul mods.
+**OVERHAUL** — A mod overrides 5+ core scripts. Expected for big content mods like ImmersiveXP, but probably incompatible with other overhaul mods.
 
-### TOOLTIP WARNING
-A mod overrides `UpdateTooltip()`, which only fires for **inventory UI** tooltips. World-item tooltips (when you look at an item on the ground) are set by `HUD._physics_process` reading `gameData.tooltip` — a completely different code path.
+**TOOLTIP WARNING** — A mod overrides `UpdateTooltip()`, which only fires for inventory tooltips. World-item tooltips (looking at things on the ground) go through a totally different code path in `HUD._physics_process`.
 
-### NO SUPER
-A mod overrides a lifecycle method (`_ready`, `_process`, `_physics_process`, etc.) without calling `super()`. This silently breaks any other mod in the chain.
+**NO SUPER** — A lifecycle method override (`_ready`, `_process`, `_physics_process`, etc.) without `super()`. Silently breaks other mods in the chain.
 
-### BAD ZIP (Critical)
-The archive has Windows backslash paths. Godot can't resolve them. Re-pack with 7-Zip.
-
----
+**BAD ZIP** (critical) — Archive has Windows backslash paths. Godot can't read them. Re-pack with 7-Zip.
 
 ## Writing Compatible Mods
 
-### Rule 1: Always call `super()`
+### Call `super()`. Always.
 
-This is the single most important rule. If you override any method, call `super()`:
+This is the number one rule. If you override any method, call `super()`:
 
 ```gdscript
 func _ready():
-    super()          # Let the chain continue
-    # Your code here
+    super()
+    # your stuff
 
 func _process(delta):
-    super(delta)     # Pass arguments through
-    # Your code here
+    super(delta)
+    # your stuff
 
 func SomeGameMethod():
-    super()          # Even for game-specific methods
-    # Your additions
+    super()
+    # your additions
 ```
 
-Without `super()`, every mod earlier in the chain loses its overrides.
+Without it, every mod earlier in the chain loses its overrides.
 
-### Rule 2: Namespace everything
+### Namespace your files
 
-Put your files under `mods/YourModName/` to avoid collisions:
+Put everything under `mods/YourModName/`:
 
 ```
 Good:  mods/MyMod/Helpers.gd
-Bad:   Scripts/Helpers.gd          ← could collide with game or other mods
+Bad:   Scripts/Helpers.gd          ← could collide with the game or other mods
 ```
 
-### Rule 3: Use `get_node_or_null()` defensively
+### Use `get_node_or_null()` everywhere
 
-The game world doesn't exist on every screen. Other mods might remove or rename nodes. Always handle missing nodes gracefully:
+The game world doesn't exist on every screen. Other mods might change the node tree. Don't let a missing node crash your mod:
 
 ```gdscript
-# Good
 var ui = get_node_or_null("/root/Map/Core/UI")
 if ui == null:
     return
-
-# Bad — crashes if the node doesn't exist
-var ui = get_node("/root/Map/Core/UI")
 ```
 
-### Rule 4: Don't replace `Database.gd` unless you must
+### Be careful with Database.gd
 
-`Database.gd` is the most conflict-prone file in the game. It preloads every item and scene path. If you replace it:
-- Every `preload()` path in your version must exist, or the script fails to parse
-- Other mods' scene overrides may not take effect (the database caches paths before those mods mount)
-- The mod loader flags this as `DATABASE OVERRIDE` in the compatibility report
+`Database.gd` is the most conflict-prone file in the game. It preloads everything. If you replace it, every `preload()` path in your version must exist or the script won't parse, and other mods' scene overrides might not take effect. If you just need to add items, try hooking into the database at runtime instead of replacing the whole file.
 
-If you only need to add items, consider hooking into the database at runtime instead of replacing the whole file.
+### Think about what you're overriding
 
-### Rule 5: Avoid overriding commonly-overridden scripts
+Popular override targets mean more chances for chain breaks or conflicts. Sometimes there's an alternative:
 
-Some scripts are popular override targets. The more mods that touch the same script, the higher the chance of `CHAIN BROKEN` or `SCRIPT CONFLICT`. If possible, find alternative approaches:
-
-| Instead of overriding... | Consider... |
+| Instead of overriding... | Try... |
 |---|---|
-| `Character.gd` | Hooking specific methods via an autoload |
+| `Character.gd` | Hooking specific methods from an autoload |
 | `HUD.gd` | Adding a CanvasLayer overlay |
 | `Database.gd` | Runtime item injection |
 | `Weapon.gd` | Extending only the specific weapon scripts you need |
 
-### Rule 6: Set an appropriate priority
+### Set a reasonable priority
 
 - `0` (default) — most mods
-- `1-10` — mods that need to load after specific other mods
-- `50-100` — overhaul mods that must be last in the chain
+- `1-10` — mods that load after specific others
+- `50-100` — overhaul mods that need to be the foundation of the chain
 
-If your mod extends scripts that another mod also overrides, set your priority higher so your `take_over_path()` runs after theirs, making your script the end of the chain (and calling `super()` into theirs).
+If you extend scripts that another mod also overrides, set your priority higher so your `take_over_path()` runs after theirs.
 
----
+## Surviving EA Updates
 
-## Surviving Early Access Updates
+Game updates will break mods. It's not a question of if, it's when. Here's what usually goes wrong and what you can do about it:
 
-Road to Vostok is actively developed. Game updates **will** break mods. Here's how to minimize the damage:
-
-### What breaks mods
-
-| Update type | Impact |
+| What changed | What happens to your mod |
 |---|---|
-| Script renamed/moved | `extends "res://..."` path breaks — hard crash |
+| Script renamed/moved | `extends` path breaks — hard crash |
 | Method signature changed | `super()` calls fail — hard crash |
-| Method renamed | Override does nothing (no error, just silent) |
-| New method added | No impact (your override inherits it) |
-| Node tree restructured | `get_node()` paths break |
-| New items added to Database.gd | Database replacements miss new items |
+| Method renamed | Your override silently does nothing |
+| New method added | No impact (you inherit it) |
+| Node tree changed | `get_node()` paths break |
+| New items in Database.gd | Database replacements miss them |
 
-### Defensive coding practices
+### Defensive coding
 
-**1. Check before you access:**
 ```gdscript
-# Defensive property access
+# Check before you access
 if "someProperty" in target:
     var value = target.someProperty
-```
 
-**2. Use has_method() for optional calls:**
-```gdscript
+# Check before you call
 if obj.has_method("NewMethod"):
     obj.NewMethod()
-```
 
-**3. Cache node paths, but validate on use:**
-```gdscript
-var _ui_path := "/root/Map/Core/UI"
-
+# Never hard-code node paths without a null check
 func get_ui():
-    return get_node_or_null(_ui_path)
+    return get_node_or_null("/root/Map/Core/UI")
 ```
 
-**4. Override as few scripts as possible.** Each override is a point of breakage. A mod that overrides 2 scripts is more resilient than one that overrides 20.
+The fewer scripts you override, the more resilient your mod is. A mod that touches 2 scripts survives updates way better than one that touches 20.
 
-**5. Document which game version you tested against** in your mod description on ModWorkshop.
+Document which game version you tested against in your ModWorkshop description. Your users will thank you.
 
-### When your mod breaks after an update
+### When it breaks
 
 1. Check `modloader_conflicts.txt` for new errors
-2. Decompile the updated game (see [Decompiling](Decompiling-the-Game))
+2. [Decompile](Decompiling-the-Game) the updated game
 3. Diff the scripts you override against the new versions
-4. Update your overrides to match the new signatures/paths
-5. Bump your version in `mod.txt` and push an update
+4. Fix your overrides, bump your version, push an update
 
----
+## Real-World Compatibility Example
 
-## Compatibility Matrix Example
-
-Here's how the three example mods interact:
+Here's how three community mods interact:
 
 | | ImmersiveXP | ToDOnClock | ItemSpawner |
 |---|---|---|---|
-| **ImmersiveXP** | — | Compatible (chain) | Compatible (no overlap) |
-| **ToDOnClock** | Compatible | — | Compatible (no overlap) |
-| **ItemSpawner** | Compatible | Compatible | — |
+| **ImmersiveXP** | — | Chain works | No overlap |
+| **ToDOnClock** | Chain works | — | No overlap |
+| **ItemSpawner** | No overlap | No overlap | — |
 
-- **ImmersiveXP + ToDOnClock:** Both override `HUD.gd`. ImmersiveXP loads first (priority 0), ToDOnClock loads second (priority 1). ToDOnClock's `HUD.gd` extends whatever is at `res://Scripts/HUD.gd` at load time — which is ImmersiveXP's version. Chain: ToDOnClock → ImmersiveXP → Vanilla. Both call `super()`, so `CHAIN OK`.
-- **ItemSpawner:** Uses a scene-based autoload (CanvasLayer). Doesn't override any game scripts. Compatible with everything.
+ImmersiveXP and ToDOnClock both override `HUD.gd`. ImmersiveXP loads first (priority 0), ToDOnClock loads second (priority 1). ToDOnClock's `HUD.gd` extends whatever is at `res://Scripts/HUD.gd` at that point — which is ImmersiveXP's version. Both call `super()`, so the chain is unbroken and the loader reports `CHAIN OK`.
 
----
+ItemSpawner uses a scene-based autoload and doesn't override any game scripts, so it's compatible with everything.
 
-## Next Steps
+## What Next?
 
-- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) — see override chaining in practice
-- [Troubleshooting](Troubleshooting) — when things go wrong
+- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) — override chaining in practice
+- [Troubleshooting](Troubleshooting) — when things go sideways

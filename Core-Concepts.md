@@ -1,14 +1,12 @@
 # Core Concepts
 
-Before diving into mod creation, understanding how Godot's internals make modding possible will save you hours of confusion. This page explains the five key concepts behind Vostok modding.
+Understanding these five things will save you a ton of headaches. This is how Godot modding actually works under the hood.
 
----
+## The `res://` Virtual Filesystem
 
-## 1. The `res://` Virtual Filesystem
+Every Godot game packs its assets into a virtual filesystem rooted at `res://`. When the game calls `load("res://Scripts/Weapon.gd")`, Godot looks that up in its internal file table.
 
-Every Godot game packages its assets into a virtual filesystem rooted at `res://`. When the game calls `load("res://Scripts/Weapon.gd")`, Godot looks up that path in its internal file table.
-
-**Why this matters for modding:** When you load a mod archive (PCK or ZIP), its files are injected into this same virtual filesystem. If your mod contains a file at `res://Scripts/Weapon.gd`, it **replaces** the game's original version. This is the foundation of all Godot modding.
+Here's the important bit: when you load a mod archive (PCK or ZIP), its files get injected into that same filesystem. If your mod has a file at `res://Scripts/Weapon.gd`, it replaces the game's version. That's the whole foundation of Godot modding right there.
 
 ```
 Game's res://                     Mod's res://
@@ -20,58 +18,45 @@ Game's res://                     Mod's res://
 └── ...
 ```
 
----
+## PCK and ZIP Resource Packs
 
-## 2. PCK and ZIP Resource Packs
+Godot supports two archive formats:
 
-Godot supports two archive formats for resource packs:
+| Format | Notes |
+|--------|-------|
+| `.pck` | Godot's native format. Uncompressed, fast. Needs Godot tools to make. |
+| `.zip` / `.vmz` | Standard zip. Compressed. Easy to create and inspect. `.vmz` is just a renamed `.zip` — it's the community convention for Vostok mods. |
 
-| Format | Compression | Speed | Tooling |
-|--------|------------|-------|---------|
-| `.pck` | None | Fast I/O | Requires Godot tools to create/inspect |
-| `.zip` / `.vmz` | Compressed | Slightly slower | Standard tools (7-Zip, etc.) |
+The mod loader uses `ProjectSettings.load_resource_pack(path)` to mount these. Once mounted, their contents become part of `res://`.
 
-The mod loader uses `ProjectSettings.load_resource_pack(path)` to mount archives. Once mounted, their contents become part of `res://`.
+Some things to know:
+- Resource packs **can't be unloaded** at runtime — you have to restart the game
+- If loading fails, there's no error thrown — the call just silently returns `false`
+- PCK files from Godot 3 aren't compatible with Godot 4
+- Load order matters: if two packs have the same file, the last one loaded wins
 
-**Key limitations:**
-- Resource packs **cannot be unloaded** at runtime — removing a mod requires restarting the game
-- There is **no error** if loading fails — the call silently returns `false`
-- PCK files from Godot 3 are **not compatible** with Godot 4 (and vice versa)
-- `.vmz` files are just renamed `.zip` files — Road to Vostok's native mod format
+## `take_over_path()` — Script Replacement
 
----
-
-## 3. `take_over_path()` — Script Replacement
-
-While resource pack mounting handles file-level replacement, scripts need special treatment because Godot may have already loaded them. The `take_over_path()` method tells the engine: "from now on, when anyone asks for the script at this path, give them *this* script instead."
+File-level replacement via resource packs works fine for assets, but scripts need special treatment because Godot may have already loaded and cached them. `take_over_path()` tells the engine: "from now on, when anyone asks for the script at this path, give them mine instead."
 
 ```gdscript
-# Load my override script
 var script: Script = load("res://MyMod/WeaponOverride.gd")
 script.reload()
-
-# Get the original script it extends
 var parent = script.get_base_script()
-
-# Take over the original's path
 script.take_over_path(parent.resource_path)
 ```
 
-After this call, every node in the game that uses `res://Scripts/Weapon.gd` will now run your override script instead.
-
-**The pattern in full:**
+After that call, every node using `res://Scripts/Weapon.gd` runs your override instead. The pattern works like this:
 
 1. Your override script `extends "res://Scripts/Weapon.gd"` (the original)
 2. Your Main.gd autoload loads the override, calls `reload()`, gets the base, and calls `take_over_path()`
-3. The game runs your version, which can call `super()` to invoke original behavior
+3. The game runs your version, which can call `super()` to invoke the original behavior
 
-**Critical limitation:** In Godot 4, scripts with `class_name` can only be overridden **once** due to a [known engine bug](https://github.com/godotengine/godot/issues/83542). If two mods both try to `take_over_path()` on the same `class_name` script, only the last one wins and the first is silently dropped.
+One gotcha: in Godot 4, scripts with `class_name` can only be overridden **once** due to [engine bug #83542](https://github.com/godotengine/godot/issues/83542). If two mods both `take_over_path()` the same `class_name` script, only the last one sticks and the first gets silently dropped.
 
----
+## Autoloads — Your Mod's Entry Point
 
-## 4. Autoloads — Your Mod's Entry Point
-
-Autoloads are singleton nodes that Godot adds to `/root/` before any scene loads. They're your mod's entry point — the place where you set up script overrides, register new functionality, or inject UI.
+Autoloads are singleton nodes that Godot adds to `/root/` before any scene loads. They're how your mod gets its foot in the door.
 
 In `mod.txt`:
 ```ini
@@ -79,56 +64,41 @@ In `mod.txt`:
 MyMod="res://mods/MyMod/Main.gd"
 ```
 
-This creates a node named `MyMod` that runs your `Main.gd` script. The node is added as a child of the mod loader's own node in the scene tree. From `_ready()`, you can:
+This creates a node that runs your `Main.gd`. From `_ready()`, you can override game scripts with `take_over_path()`, add child nodes like UI overlays, connect to signals, or access game singletons.
 
-- Override game scripts with `take_over_path()`
-- Add child nodes (UI overlays, timers, etc.)
-- Connect to game signals
-- Access other game singletons
+Autoload ordering matters — the mod loader processes mods by priority (then alphabetically), and autoloads run in that order. If your mod depends on another mod's overrides being in place first, set your priority so you load after it.
 
-**Autoload ordering matters.** The mod loader processes mods by priority (then alphabetically), and autoloads run in that order. If your mod depends on another mod's overrides being in place, set your priority higher so you load after it.
+## The `preload()` Timing Problem
 
-**VostokMods-only feature:** The original VostokMods loader supports prefixing the path with `!` to load an autoload *before* the base game's autoloads. This feature is **not available** in the Metro Mod Loader.
+`preload()` loads resources at compile time — before any mod packs are mounted. So if the game uses `preload("res://Scripts/Weapon.gd")`, your mod's replacement won't affect code that already preloaded it.
 
----
+`load()` (runtime) and `take_over_path()` are the modder's tools here — they respect mounted packs because they run later.
 
-## 5. The `preload()` Timing Problem
-
-`preload()` loads resources at **compile time** — before any mod packs are mounted. This means:
-
-- If the game uses `preload("res://Scripts/Weapon.gd")`, your mod's replacement for that file **will not take effect** on code that preloaded it
-- `load()` (runtime) and `take_over_path()` are the modder's friends — they respect mounted packs
-- `Database.gd` is the most critical example: it preloads every item and scene path in the game. Replacing it requires your version to have every single preload path valid, or the entire script fails to parse
-
-This is why `take_over_path()` exists as a separate mechanism — it patches the engine's script cache *after* loading, working around the preload limitation.
-
----
+`Database.gd` is the big pain point: it preloads every item and scene path in the game. If you replace it, your version needs every single preload path to be valid or the whole script fails to parse. This is why `take_over_path()` exists as a separate mechanism — it patches the engine's script cache after loading, working around preload.
 
 ## How It All Fits Together
 
-Here's the timeline of what happens when you launch the game with mods:
+Here's what happens when you launch the game with mods:
 
 ```
 1. Godot starts
 2. override.cfg tells Godot to autoload modloader.gd
 3. Mod loader UI appears (Mods / Compatibility / Updates tabs)
-4. User clicks "Launch Game"
+4. You click "Launch Game"
 5. For each enabled mod (by priority, then alphabetically):
    a. Mount the archive → files enter res://
    b. Parse mod.txt
    c. Instantiate autoload scripts as children of /root/
 6. Autoload _ready() functions run
-   - Script overrides (take_over_path) are applied here
-   - UI elements are created here
-   - Signal connections are made here
+   - Script overrides (take_over_path) happen here
+   - UI elements get created here
+   - Signal connections get made here
 7. Current scene is reloaded (reload_current_scene())
-   - This forces all nodes to pick up overridden scripts
+   - This forces all nodes to pick up the overridden scripts
 8. Game runs with all mod overrides active
 ```
 
----
+## What Next?
 
-## Next Steps
-
-- [Mod Structure](Mod-Structure) — the complete `mod.txt` format and packaging rules
-- [Modding Techniques](Modding-Techniques) — put these concepts into practice
+- [Mod Structure](Mod-Structure) — the `mod.txt` format and how to package your mod
+- [Modding Techniques](Modding-Techniques) — putting these concepts to work

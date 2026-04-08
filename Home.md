@@ -1,77 +1,57 @@
 # Road to Vostok Modding Wiki
 
-Welcome to the **definitive guide** for modding Road to Vostok using the **Metro Mod Loader**.
+Hey, welcome. This wiki is here to help you mod Road to Vostok using the Metro Mod Loader.
 
-Road to Vostok is built on the Godot Engine, and the developer has committed to never encrypting the game or preventing modding. This wiki covers everything you need to know — from installing the mod loader to publishing your first mod on ModWorkshop.
+RTV runs on the Godot Engine, and the dev has said he'll never encrypt the game or block modding. That's awesome — it means we can do a lot with it. This wiki goes from zero to published mod, covering the stuff that actually trips people up along the way.
 
----
-
-## Who This Wiki Is For
-
-- **New modders** who want to create their first mod
-- **Experienced Godot developers** looking for Road to Vostok specifics
-- **Players** who want to understand how mods work and troubleshoot issues
-
-No prior modding experience is required. If you can write basic GDScript (or are willing to learn), you can make mods.
+If you can write basic GDScript (or you're down to learn), you can make mods. If you just want to install mods and play, [Getting Started](Getting-Started) has you covered in about 5 minutes.
 
 ---
 
-## Quick Navigation
+## Pages
 
 ### Setup
-| Page | Description |
+| Page | What's in it |
 |------|-------------|
-| [Getting Started](Getting-Started) | Install the mod loader and get your first mod running |
-| [Decompiling the Game](Decompiling-the-Game) | Extract and read the game's source files |
+| [Getting Started](Getting-Started) | Install the mod loader, drop in a mod, play |
+| [Decompiling the Game](Decompiling-the-Game) | Pull apart the .pck to see how the game works |
 
 ### Learn
-| Page | Description |
+| Page | What's in it |
 |------|-------------|
 | [Core Concepts](Core-Concepts) | Virtual filesystem, resource packs, `take_over_path()`, autoloads, preload timing |
-| [Mod Structure](Mod-Structure) | File layout, `mod.txt` reference, and packaging rules |
-| [Modding Techniques](Modding-Techniques) | Asset replacement, autoload scripts, script overrides — with working code |
+| [Mod Structure](Mod-Structure) | File layout, `mod.txt` format, packaging |
+| [Modding Techniques](Modding-Techniques) | Asset replacement, autoloads, script overrides — with real code |
 
 ### Compatibility & Publishing
-| Page | Description |
+| Page | What's in it |
 |------|-------------|
 | [Compatibility Guide](Compatibility-Guide) | Override chaining, conflict types, surviving EA updates |
-| [Publishing](Publishing) | Package, upload to ModWorkshop, and set up auto-updates |
+| [Publishing](Publishing) | Package it up, put it on ModWorkshop, set up auto-updates |
 
 ### Walkthroughs
-| Page | Description |
+| Page | What's in it |
 |------|-------------|
-| [Walkthrough: Item Spawner](Walkthrough-Item-Spawner) | Scene-based autoload, defensive coding, no script overrides |
-| [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) | Script override chaining, the dual-tooltip problem |
+| [Item Spawner](Walkthrough-Item-Spawner) | Scene-based autoload, defensive coding, zero script overrides |
+| [ToDOnClock](Walkthrough-ToDOnClock) | Script override chaining, the dual-tooltip gotcha |
 
 ### Reference
-| Page | Description |
+| Page | What's in it |
 |------|-------------|
-| [Tools & Resources](Tools-and-Resources) | Essential tools, Godot docs, known bugs, file paths |
-| [Troubleshooting & FAQ](Troubleshooting) | Common problems, debug techniques, FAQ |
+| [Tools & Resources](Tools-and-Resources) | Downloads, Godot docs, known engine bugs, file paths |
+| [Troubleshooting](Troubleshooting) | Common problems, debug tricks, FAQ |
 
 ---
 
-## Key Differences: Metro Mod Loader vs. VostokMods
+## A Note on Mod Loaders
 
-This wiki covers the **Metro Mod Loader**, which works differently from the original VostokMods injector:
-
-| Feature | VostokMods | Metro Mod Loader |
-|---------|-----------|-----------------|
-| **Injection method** | `--main-pack Injector.pck` launch option | `override.cfg` autoload injection |
-| **UI** | Built-in config screen | Full launcher with 3 tabs (Mods, Compatibility, Updates) |
-| **Load order** | Priority prefix in filename | Priority spinbox per mod (-999 to 999) |
-| **Conflict detection** | None | Static analysis without mounting — detects conflicts, broken chains, overhauls |
-| **Auto-updates** | ModWorkshop version check | ModWorkshop with batched API, download buttons, activity log |
-| **Mod formats** | `.vmz` (renamed zip) | `.vmz`, `.zip`, and `.pck` |
-| **EA compatibility** | Broke with DirectX demo update | Uses `override.cfg`, more resilient to game updates |
-
-Both loaders use the same **mod.txt format** and the same core Godot modding techniques (`take_over_path()`, autoloads, resource replacement). Mods built for one generally work with the other.
+This wiki focuses on the Metro Mod Loader, but huge credit goes to [VostokMods by Ryhon0](https://github.com/Ryhon0/VostokMods) — the original mod loader that got this whole modding scene started. Both loaders use the same `mod.txt` format and the same core Godot techniques (`take_over_path()`, autoloads, resource packs). Mods built for one generally work with the other. We're all just trying to make modding easier.
 
 ---
 
-## Community Resources
+## Community
 
-- **[ModWorkshop — Road to Vostok](https://modworkshop.net/g/road-to-vostok)** — Browse and publish mods
-- **[VostokMods GitHub](https://github.com/Ryhon0/VostokMods)** — The original mod loader (reference)
-- **[Godot Documentation](https://docs.godotengine.org/en/stable/)** — Official Godot 4 docs
-- **[Godot RE Tools](https://github.com/GDRETools/gdsdecomp)** — Decompile the game
+- [ModWorkshop — Road to Vostok](https://modworkshop.net/g/road-to-vostok) — browse and publish mods
+- [VostokMods GitHub](https://github.com/Ryhon0/VostokMods) — the original mod loader
+- [Godot Docs](https://docs.godotengine.org/en/stable/) — official engine documentation
+- [GDRE Tools](https://github.com/GDRETools/gdsdecomp) — decompile the game

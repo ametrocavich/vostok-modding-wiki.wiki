@@ -1,16 +1,14 @@
-# Mod Structure & mod.txt Reference
+# Mod Structure & mod.txt
 
-This page covers everything about how a mod is organized, how `mod.txt` works, and how to package your mod correctly.
-
----
+How to organize your mod, what goes in `mod.txt`, and how to package everything correctly.
 
 ## File Layout
 
-A mod archive (`.vmz` or `.zip`) must have `mod.txt` at its root. Everything else goes in a subfolder under `mods/` namespaced to your mod:
+A mod archive (`.vmz` or `.zip`) needs `mod.txt` at its root. Your actual mod files go in a subfolder namespaced to your mod:
 
 ```
 MyMod.vmz (or .zip)
-├── mod.txt                          ← metadata, at archive root
+├── mod.txt                          ← at archive root
 ├── mods/
 │   └── MyMod/
 │       ├── Main.gd                  ← autoload entry point
@@ -18,21 +16,19 @@ MyMod.vmz (or .zip)
 │       └── textures/
 │           └── custom_icon.png      ← custom assets
 └── .godot/
-    └── exported/                    ← (only if you have custom scenes)
+    └── exported/                    ← only needed for custom scenes
         └── .../
 ```
 
 ### Why namespace under `mods/YourModName/`?
 
-When the archive is mounted, every file inside becomes part of `res://`. If two mods both include `Scripts/Main.gd`, they'll collide. Namespacing under `mods/YourModName/` prevents accidental conflicts with other mods and the base game.
+When the archive is mounted, every file inside becomes part of `res://`. If two mods both ship `Scripts/Main.gd`, they collide. Putting your stuff under `mods/YourModName/` keeps it separate from the game and from other mods.
 
-**Exception:** If you're intentionally replacing a game file (like a texture), place it at the game's original path. See [Replacing Assets](Modding-Techniques.md#technique-1-replacing-assets).
+The exception: if you're intentionally replacing a game file (like a texture), put it at the game's original path. See [asset replacement](Modding-Techniques#technique-1-replacing-assets).
 
----
+## mod.txt
 
-## mod.txt Reference
-
-`mod.txt` uses Godot's ConfigFile format (INI-style). It has three sections:
+Uses Godot's ConfigFile format (basically INI). Three sections:
 
 ### [mod] — Required
 
@@ -44,30 +40,22 @@ version="1.0.0"
 priority=0
 ```
 
-| Field | Required | Description |
+| Field | Required | What it does |
 |---|---|---|
-| `name` | Yes | Human-readable name shown in the launcher UI |
-| `id` | Yes | Unique identifier. Use only `a-z`, `-`, and `_`. Duplicate IDs are skipped |
-| `version` | For updates | Semantic versioning string (e.g. `1.2.3`). Required for auto-update checking |
-| `priority` | No | Load order weight. Higher = loads later = wins conflicts. Default: `0` |
+| `name` | Yes | Display name in the launcher |
+| `id` | Yes | Unique ID. Stick to `a-z`, `-`, `_`. Dupes get skipped |
+| `version` | For updates | Semver string like `1.2.3`. Needed for auto-update checking |
+| `priority` | No | Load order weight. Higher = loads later = wins conflicts. Default `0` |
 
 ### [autoload] — Optional
 
 ```ini
 [autoload]
 MyModMain="res://mods/MyMod/Main.gd"
-```
-
-Each entry creates a node with the given key name, running the specified script or scene. The value can be:
-- A path to a `.gd` script (should `extend Node` — scripts that don't extend Node won't be added to the scene tree)
-- A path to a `.tscn` PackedScene
-
-Multiple autoloads are supported:
-```ini
-[autoload]
-MyModMain="res://mods/MyMod/Main.gd"
 MyModConfig="res://mods/MyMod/Config.gd"
 ```
+
+Each entry creates a node with that key name, running the script or scene you point to. Scripts should extend `Node`. You can also point to a `.tscn` PackedScene.
 
 ### [updates] — Optional
 
@@ -76,90 +64,48 @@ MyModConfig="res://mods/MyMod/Config.gd"
 modworkshop=55672
 ```
 
-The value is your mod's numeric ID on ModWorkshop (found in the URL when editing your mod). When auto-updates are enabled, the loader compares your `version` field against ModWorkshop's latest and downloads updates automatically.
+Your mod's numeric ID on ModWorkshop (the number in the URL). This lets the mod loader check for updates and offer downloads.
 
----
+## Packaging
 
-## Packaging Rules
+### The one rule that bites everyone
 
-### The Golden Rule
-
-**`mod.txt` must be at the root of the archive, not inside a subfolder.**
-
-Correct:
-```
-Archive root/
-├── mod.txt          ← HERE
-└── mods/MyMod/...
-```
-
-Wrong:
-```
-Archive root/
-└── MyMod/           ← extra folder nesting
-    ├── mod.txt
-    └── mods/MyMod/...
-```
-
-### Archive Formats
-
-| Format | Extension | Notes |
-|--------|-----------|-------|
-| ZIP | `.zip` | Standard format. Must use **forward-slash** paths internally |
-| VMZ | `.vmz` | Just a renamed `.zip`. Road to Vostok's native format |
-| PCK | `.pck` | Mounted silently, no mod.txt parsing or autoloads |
-
-### The Windows Backslash Bug
-
-If you create a ZIP on Windows using .NET's `ZipFile.CreateFromDirectory()`, it writes backslash paths (`mods\MyMod\Main.gd`). Godot expects forward slashes (`mods/MyMod/Main.gd`) and **will silently fail to find the files**.
-
-**Safe tools:**
-- **7-Zip** — always writes forward slashes
-- **PowerShell with manual entry creation** — you control the path separator
-- **Godot's export** — always correct
-
-**Unsafe:**
-- .NET `ZipFile.CreateFromDirectory()` without path fixup
-- Windows Explorer "Send to > Compressed folder" (usually fine, but verify)
-
-### Including Exported Scenes
-
-If your mod uses custom `.tscn` scenes, Godot needs the exported/imported versions. Include the `.godot/exported/` folder in your archive with only your custom scene files:
+`mod.txt` must be at the root of the archive, not inside a subfolder.
 
 ```
-mod.txt
-mods/MyMod/MyScene.tscn
-.godot/exported/133200997/export-...-MyScene.scn
+✅  Archive root → mod.txt, mods/, ...
+❌  Archive root → MyMod/ → mod.txt, mods/, ...
 ```
 
-You can export these from the Godot editor by opening your mod as a project and using Project > Export > Export PCK/Zip.
+If your mod doesn't show up in the launcher, this is almost always why.
 
----
+### Archive formats
+
+| Format | Notes |
+|--------|-------|
+| `.zip` | Standard. Must use forward-slash paths internally |
+| `.vmz` | Just a renamed `.zip`. Community convention |
+| `.pck` | Mounted silently — no mod.txt parsing, no autoloads, no UI |
+
+### The backslash bug
+
+Some Windows tools write backslash paths into ZIPs (`mods\MyMod\Main.gd`). Godot expects forward slashes (`mods/MyMod/Main.gd`) and will silently fail to find the files. 7-Zip always uses forward slashes. If you're using PowerShell or .NET, double-check your paths.
+
+### Custom scenes
+
+If your mod has `.tscn` scene files, Godot needs the exported/imported versions too. Include the `.godot/exported/` folder in your archive. Easiest way: open your mod as a Godot project and use Project > Export > Export PCK/Zip.
 
 ## Mods Without mod.txt
 
-Archives without `mod.txt` are still mounted as resource packs. Their files enter `res://` and can replace game assets. However:
-- No autoload scripts will run
-- The mod won't appear in the launcher UI with its name
-- No update checking
-- No priority control
+Archives without `mod.txt` still get mounted as resource packs — their files enter `res://` and can replace game assets. But there won't be any autoloads, no name in the UI, no update checking, and no priority control. Fine for simple texture swaps, limiting for anything else.
 
-This is fine for simple texture/audio replacements but limits what you can do.
+## Dev Workflow
 
----
+Re-zipping after every code change gets old fast. During development, keep your source files in a working directory and only zip up for integration testing. Use the Godot editor with the decompiled project to test scripts in isolation.
 
-## Accessing Other Mods' Data
+For full testing: zip → drop in `mods/` → launch → check `modloader_conflicts.txt` and `logs/godot.log`. 7-Zip's CLI makes the zip step quick: `7z a -tzip MyMod.zip mod.txt mods/`
 
-The mod loader is available at `/root/ModLoader`. You can read other mods' configurations:
+## What Next?
 
-```gdscript
-var loader = get_node("/root/ModLoader")
-# The loader tracks loaded mods and their metadata
-```
-
----
-
-## Next Steps
-
-- [Modding Techniques](Modding-Techniques) — the three patterns for building real mods
-- [Compatibility Guide](Compatibility-Guide) — how to play nice with other mods
+- [Modding Techniques](Modding-Techniques) — the three patterns for building mods
+- [Compatibility Guide](Compatibility-Guide) — playing nice with other mods
