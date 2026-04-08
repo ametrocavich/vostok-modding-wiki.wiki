@@ -66,7 +66,7 @@ RTV has two tooltip systems. `Pickup.UpdateTooltip()` for inventory, `HUD._physi
 
 ### Works alone but crashes with other mods
 
-Check `modloader_conflicts.txt` for `SCRIPT CONFLICT` (two mods claiming the same path, hard conflict), `CHAIN BROKEN` (someone's not calling `super()`), or `DATABASE OVERRIDE` (preload timing issue). `CHAIN BROKEN` means someone needs to add `super()` calls. `SCRIPT CONFLICT` means the mods are fundamentally incompatible unless one gets redesigned.
+Check `modloader_conflicts.txt` for `CONFLICT: take_over_path` (two mods claiming the same script path — hard conflict), `CHAIN BROKEN` (someone's not calling `super()`), or `DATABASE OVERRIDE` (preload timing issue). `CHAIN BROKEN` means someone needs to add `super()` calls. A `take_over_path` conflict means the mods are fundamentally incompatible unless one gets redesigned.
 
 ## FAQ
 
@@ -116,7 +116,7 @@ func _ready():
 ```gdscript
 # Use load(), NOT preload(); preload is compile-time
 var weapon = load("res://Scripts/Weapon.gd")
-print(weapon.resource_path)
+print(weapon.source_code.substr(0, 100))  # shows first 100 chars of the active script
 ```
 
 **The conflict report** at `%AppData%\Road to Vostok Demo\modloader_conflicts.txt` is the single most useful debugging tool. Load order, file conflicts, chain analysis, warnings. It's all in there.

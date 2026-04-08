@@ -4,7 +4,7 @@ This page walks you through making a real, working mod from scratch. By the end 
 
 ## What You Need
 
-- The mod loader installed ([Installing Mods](Installing-Mods) if you haven't yet)
+- The mod loader installed ([Installing Mods](Installing-Mods.md) if you haven't yet)
 - A text editor (Notepad works, [VS Code](https://code.visualstudio.com/) is better)
 - A way to make zip files (Windows built-in or [7-Zip](https://www.7-zip.org/))
 
@@ -109,18 +109,18 @@ Here's what the mod loader did with your zip:
 4. Your `_ready()` ran and printed to the log
 5. Your `_unhandled_input()` runs every time a key is pressed
 
-This is the same autoload pattern that every Vostok mod uses. The [ToDOnClock](Walkthrough-ToDOnClock) and [Item Spawner](Walkthrough-Item-Spawner) walkthroughs are built on the exact same foundation, just with more code.
+This is the same autoload pattern that every Vostok mod uses. The [ToDOnClock](Walkthrough-ToDOnClock.md) and [Item Spawner](Walkthrough-Item-Spawner.md) walkthroughs are built on the exact same foundation, just with more code.
 
 ## Where to Go from Here
 
 You've got a mod that loads and runs code. Here's how to start doing real things with it:
 
-**Learn what the game's code looks like.** [Decompile the game](Decompiling-the-Game) to extract the scripts and scenes. You'll need this to know what to override, what methods to call, and what paths to use.
+**Learn what the game's code looks like.** [Decompile the game](Decompiling-the-Game.md) to extract the scripts and scenes. You'll need this to know what to override, what methods to call, and what paths to use.
 
-**Understand the core modding techniques.** [Modding Techniques](Modding-Techniques) covers the four things you can do: replace assets, run autoload scripts, override game scripts, and load custom files. Everything else is built on these.
+**Understand the core modding techniques.** [Modding Techniques](Modding-Techniques.md) covers the four things you can do: replace assets, run autoload scripts, override game scripts, and load custom files. Everything else is built on these.
 
-**See real mods broken down.** The [ToDOnClock walkthrough](Walkthrough-ToDOnClock) shows how to override game scripts and chain with other mods. The [Item Spawner walkthrough](Walkthrough-Item-Spawner) shows how to build a UI and read game data without touching any game scripts.
+**See real mods broken down.** The [ToDOnClock walkthrough](Walkthrough-ToDOnClock.md) shows how to override game scripts and chain with other mods. The [Item Spawner walkthrough](Walkthrough-Item-Spawner.md) shows how to build a UI and read game data without touching any game scripts.
 
 **Add player settings to your mod.** The [Mod Configuration Menu (MCM)](https://github.com/DoinkOink/Mod-Configuration-Menu-Road-To-Vostok/wiki) by DoinkOink lets you give players an in-game settings UI for your mod (keybinds, toggles, sliders, etc.).
 
-**Know how to package and publish.** [Mod Structure](Mod-Structure) covers the `mod.txt` format and packaging rules. [Publishing](Publishing) covers uploading to ModWorkshop.
+**Know how to package and publish.** [Mod Structure](Mod-Structure.md) covers the `mod.txt` format and packaging rules. [Publishing](Publishing.md) covers uploading to ModWorkshop.

@@ -12,19 +12,19 @@ Every time you launch, the mod loader writes a full analysis to:
 
 Always check this when testing. Here's what the messages mean:
 
-**CONFLICT**: Two mods have the same file at the same `res://` path. Last-loaded wins. Fix it by adjusting priorities or renaming your files.
+**CONFLICT** (file-level): Two mods have the same file at the same `res://` path. Last-loaded wins. Fix it by adjusting priorities or renaming your files.
 
-**SCRIPT CONFLICT** (critical): Two mods both call `take_over_path()` on the same script. Only one can win. The mod authors need to coordinate.
+**CONFLICT: take_over_path** (critical): Two mods both call `take_over_path()` on the same script. Only one can win. The mod authors need to coordinate. (In the log, both file and script conflicts use the `CONFLICT` tag — script ones include `take_over_path` in the message.)
 
 **CHAIN OK**: Multiple mods override the same script and they all call `super()` properly. The chain is working. This is the good one.
 
-**CHAIN BROKEN** (critical): Someone in the chain skipped `super()` in a lifecycle method, silently killing every mod below them. The offending mod needs to add `super()` calls.
+**CHAIN BROKEN** (warning): Someone in the chain skipped `super()` in a lifecycle method, silently killing every mod below them. The offending mod needs to add `super()` calls.
 
 **DATABASE OVERRIDE** (critical): A mod replaced `Database.gd`. This preloads every item and scene path, so it can break other mods' scene overrides because paths get cached before those mods mount.
 
 **OVERHAUL**: A mod overrides 5+ core scripts. Expected for big content mods like ImmersiveXP, but probably incompatible with other overhaul mods.
 
-**TOOLTIP WARNING**: A mod overrides `UpdateTooltip()`, which only fires for inventory tooltips. World-item tooltips (looking at things on the ground) go through a totally different code path in `HUD._physics_process`.
+**TOOLTIP**: A mod overrides `UpdateTooltip()`, which only fires for inventory tooltips. World-item tooltips (looking at things on the ground) go through a totally different code path in `HUD._physics_process`.
 
 **NO SUPER**: A lifecycle method override (`_ready`, `_process`, `_physics_process`, etc.) without `super()`. Silently breaks other mods in the chain.
 
@@ -88,11 +88,11 @@ Popular override targets mean more chances for chain breaks or conflicts. Someti
 
 ### Set a reasonable priority
 
-- `0` (default): most mods
-- `1-10`: mods that load after specific others
-- `50-100`: overhaul mods that need to be the foundation of the chain
+- `0` (default): most mods, including overhaul mods that other mods should build on top of
+- `1-10`: mods that need to load after others (small mods that layer on top of overhauls)
+- Higher values: only when you specifically need to be last in the chain
 
-If you extend scripts that another mod also overrides, set your priority higher so your `take_over_path()` runs after theirs.
+Remember: higher priority = loads **later** = wins conflicts = sits at the **top** of the override chain. If your mod is a base that others build on, keep priority low. If your mod adds a small tweak on top of an overhaul, set priority higher so you chain after it.
 
 ## Surviving EA Updates
 

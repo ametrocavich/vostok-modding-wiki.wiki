@@ -37,7 +37,7 @@ The mod loader uses `ProjectSettings.load_resource_pack(path)` to mount both for
 
 A few things to be aware of:
 - Resource packs can't be unloaded at runtime, so removing a mod means restarting the game
-- If loading fails, the call silently returns `false` (no error message)
+- `load_resource_pack()` returns `false` on failure without throwing an exception (error details may appear in the engine log)
 - Load order matters: if two packs have the same file, the last one loaded wins
 
 ## `take_over_path()`: Script Replacement
@@ -57,11 +57,11 @@ After that call, every node using `res://Scripts/Weapon.gd` runs your override i
 2. Your Main.gd autoload loads the override, calls `reload()`, gets the base, and calls `take_over_path()`
 3. The game runs your version, which can call `super()` to invoke the original behavior
 
-One gotcha: in Godot 4, scripts with `class_name` can only be overridden **once** due to [engine bug #83542](https://github.com/godotengine/godot/issues/83542). If two mods both `take_over_path()` the same `class_name` script, only the last one sticks and the first gets silently dropped.
+One gotcha: in Godot 4, scripts with `class_name` can only be overridden **once** due to [engine bug #83542](https://github.com/godotengine/godot/issues/83542). If two mods both `take_over_path()` the same `class_name` script, the game will **crash** with a fatal error at startup. This is not a silent failure — it's a hard crash.
 
 ## Autoloads: Your Mod's Entry Point
 
-Autoloads are singleton nodes that Godot adds to `/root/` before any scene loads. They're how your mod gets its foot in the door.
+In standard Godot, autoloads are singleton nodes added to `/root/`. With the Metro Mod Loader, mod autoloads work similarly but are added as **children of the ModLoader node** (not direct children of `/root/`). The effect is the same — your code runs at startup — but the tree path is different.
 
 In `mod.txt`:
 ```ini
@@ -93,7 +93,7 @@ Here's what happens when you launch the game with mods:
 5. For each enabled mod (by priority, then alphabetically):
    a. Mount the archive → files enter res://
    b. Parse mod.txt
-   c. Instantiate autoload scripts as children of /root/
+   c. Instantiate autoload scripts as children of the ModLoader node
 6. Autoload _ready() functions run
    - Script overrides (take_over_path) happen here
    - UI elements get created here

@@ -137,7 +137,9 @@ That `get_base_script()` loop walks the entire inheritance chain, catching items
 
 Two paths depending on item type:
 
-### Inventory items
+> **Note:** The code below is simplified from the actual source for clarity. The real code has additional defensive checks (`"inventoryGrid" in interface`, null guards on every node access) and a separate furniture/catalogGrid branch for placeable items. See the full source in `ItemSpawner.vmz` for the production version.
+
+### Normal items (inventory)
 
 ```gdscript
 func _spawn_from_itemdata(entry: Dictionary) -> bool:
@@ -150,6 +152,12 @@ func _spawn_from_itemdata(entry: Dictionary) -> bool:
     slot_data.itemData = item
     slot_data.amount = _safe_default_amount(item)
 
+    # Furniture items get routed to the catalogGrid or world placement
+    if str(_safe_item_type(item)) == "Furniture":
+        # Try catalogGrid first, fall back to world placement
+        return _spawn_entry_as_world_scene(entry)
+
+    # Normal items: try auto-stacking (ammo, meds), then create new slot
     if _safe_call_bool(interface, "AutoStack", [slot_data, interface.inventoryGrid]):
         _safe_call(interface, "UpdateStats", [false])
         _safe_call(interface, "PlayEquip")

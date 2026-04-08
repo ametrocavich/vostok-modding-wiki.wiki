@@ -55,7 +55,7 @@ MyModMain="res://mods/MyMod/Main.gd"
 MyModConfig="res://mods/MyMod/Config.gd"
 ```
 
-Each entry creates a node with that key name, running the script or scene you point to. Scripts should extend `Node`. You can also point to a `.tscn` PackedScene.
+Each entry creates a node with that key name, running the script or scene you point to. Scripts **must** extend `Node` (or a Node subclass) — if they don't, the mod loader logs a warning and skips the autoload. You can also point to a `.tscn` PackedScene.
 
 ### [updates]: Optional
 
@@ -85,7 +85,7 @@ If your mod doesn't show up in the launcher, this is almost always why.
 |--------|-------|
 | `.zip` | The standard. Just right-click your files and compress them. Must use forward-slash paths internally |
 | `.vmz` | Literally just a `.zip` with a different extension. Community convention for Vostok mods |
-| `.pck` | Godot's binary format. Overkill for most mods. Gets mounted silently with no mod.txt parsing, no autoloads, no launcher UI |
+| `.pck` | Godot's binary format. Shows in the launcher UI but with no mod.txt parsing, no autoloads, and no update checking. Rarely needed |
 
 Most mods are tiny. A script-only mod zips down to a few KB. Even mods with scenes and assets are usually under a megabyte. You don't need any special export tools, just zip your files and go.
 
@@ -109,5 +109,5 @@ For full testing: zip → drop in `mods/` → launch → check `modloader_confli
 
 ## What Next?
 
-- [Modding Techniques](Modding-Techniques) - the three patterns for building mods
+- [Modding Techniques](Modding-Techniques) - the four techniques for building mods
 - [Compatibility Guide](Compatibility-Guide) - playing nice with other mods

@@ -25,6 +25,7 @@ RTV runs on the Godot Engine, and the dev has said he'll never encrypt the game 
 | [Core Concepts](Core-Concepts) | Virtual filesystem, resource packs, `take_over_path()`, autoloads, preload timing |
 | [Mod Structure](Mod-Structure) | File layout, `mod.txt` format, packaging |
 | [Modding Techniques](Modding-Techniques) | Asset replacement, autoloads, script overrides, loading custom files |
+| [Advanced Techniques](Advanced-Techniques) | Singleton replacement, shader control, scene UID stripping, coroutines, save/load, meta-programming |
 
 ### Compatibility & Publishing
 | Page | What's in it |

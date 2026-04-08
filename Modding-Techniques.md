@@ -120,10 +120,10 @@ func PlayFireAudio():
 extends Node
 
 func _ready():
-    override_script("res://mods/MyMod/WeaponOverride.gd")
+    overrideScript("res://mods/MyMod/WeaponOverride.gd")
     queue_free()
 
-func override_script(path: String):
+func overrideScript(path: String):
     var script: Script = load(path)
     script.reload()
     var parent = script.get_base_script()
@@ -137,7 +137,7 @@ func override_script(path: String):
 MyMod="res://mods/MyMod/Main.gd"
 ```
 
-That `override_script()` helper is the standard pattern you'll see in basically every Vostok mod. Load your script, force Godot to re-parse it with `reload()`, get the script it extends, and take over that path.
+That `overrideScript()` helper is the standard pattern you'll see in basically every Vostok mod. Load your script, force Godot to re-parse it with `reload()`, get the script it extends, and take over that path.
 
 ### Always call `super()`
 
@@ -159,13 +159,13 @@ If you skip `super()`, you break the override chain. Other mods that also overri
 
 ### Override multiple scripts
 
-Just call `override_script()` for each one:
+Just call `overrideScript()` for each one:
 
 ```gdscript
 func _ready():
-    override_script("res://mods/MyMod/WeaponOverride.gd")
-    override_script("res://mods/MyMod/CharacterOverride.gd")
-    override_script("res://mods/MyMod/HUDOverride.gd")
+    overrideScript("res://mods/MyMod/WeaponOverride.gd")
+    overrideScript("res://mods/MyMod/CharacterOverride.gd")
+    overrideScript("res://mods/MyMod/HUDOverride.gd")
     queue_free()
 ```
 
@@ -198,7 +198,7 @@ Your Mod's Script
 
 ### What you can't do
 
-- Override `class_name` scripts more than once (Godot 4 bug [#83542](https://github.com/godotengine/godot/issues/83542))
+- Override `class_name` scripts more than once — causes a **fatal crash** (Godot 4 bug [#83542](https://github.com/godotengine/godot/issues/83542))
 - Redefine variables or constants from the parent script
 - Override `_init()` without double-execution issues
 - Override preloaded scripts. If the game used `preload()`, the old version is already cached
@@ -255,6 +255,7 @@ Most real mods mix these. The [Item Spawner walkthrough](Walkthrough-Item-Spawne
 
 ## What Next?
 
+- [Advanced Techniques](Advanced-Techniques) - singleton replacement, shader control, coroutines, save/load, and more from real overhaul mods
 - [Compatibility Guide](Compatibility-Guide) - make your overrides play nice
 - [Walkthrough: Item Spawner](Walkthrough-Item-Spawner) - autoloads in action
 - [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) - override chaining in action

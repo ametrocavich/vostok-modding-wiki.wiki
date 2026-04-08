@@ -40,7 +40,7 @@ Add it to `mod.txt`:
 modworkshop=55672
 ```
 
-Auto-updates are disabled by default in the mod loader. Users opt in by enabling them. When enabled, the loader compares your `mod.txt` version against what's on ModWorkshop and downloads updates if there's a newer one.
+The launcher's **Updates tab** lets users check ModWorkshop for newer versions. They click "Check for Updates" to compare versions, then "Download" for any mod that has an update available. The loader compares your `mod.txt` version against what's on ModWorkshop.
 
 ## Pushing Updates
 
@@ -54,7 +54,7 @@ Keep the ModWorkshop version string in sync with your `mod.txt` version. A misma
 
 ## Versioning
 
-[Semantic Versioning](https://semver.org/) keeps things sane:
+Use dot-separated version numbers (the mod loader compares integer parts, so `1.2.3` works but pre-release tags like `1.0.0-beta.1` are not supported):
 
 ```
 1.0.0 → 1.0.1   Bug fix

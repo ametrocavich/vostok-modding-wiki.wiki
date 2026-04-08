@@ -32,11 +32,11 @@ The mod loader UI pops up before the main menu. You'll see your mods listed. Che
 
 ## Managing Mods
 
-The launcher has three tabs:
+The launcher has two tabs visible by default, plus one for developers:
 
-- **Mods** - enable/disable mods and set their load order priority
-- **Compatibility** - run a scan to check for conflicts between your mods before launching
-- **Updates** - check ModWorkshop for newer versions of your installed mods
+- **Mods** — enable/disable mods and set their load order priority
+- **Updates** — check ModWorkshop for newer versions of your installed mods
+- **Compatibility** — run a scan to check for conflicts before launching *(only visible when Developer Mode is enabled via the checkbox at the bottom of the launcher)*
 
 Your enable/disable and priority settings are saved automatically, so you don't need to reconfigure every time you play.
 

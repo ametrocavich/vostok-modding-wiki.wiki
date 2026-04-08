@@ -89,10 +89,10 @@ modworkshop=12345
 extends Node
 
 func _ready():
-    override_script("res://mods/MyMod/Override.gd")
+    overrideScript("res://mods/MyMod/Override.gd")
     queue_free()
 
-func override_script(path: String):
+func overrideScript(path: String):
     var script: Script = load(path)
     script.reload()
     var parent = script.get_base_script()
