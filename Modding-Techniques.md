@@ -90,6 +90,10 @@ func _ready():
     queue_free()
 ```
 
+### Player-configurable settings
+
+If your mod has values that players should be able to tweak (keybinds, toggle features, difficulty sliders), check out the [Mod Configuration Menu (MCM)](https://github.com/DoinkOink/Mod-Configuration-Menu-Road-To-Vostok/wiki). It's a community mod by DoinkOink that adds an in-game settings UI. You register your config values with MCM and it handles the menu, saving, and loading. Your mod just reads the values and reacts to changes.
+
 ## Technique 3: Script Overrides (take_over_path)
 
 This is where it gets powerful. Override any game script to change behavior, add features, or intercept function calls.

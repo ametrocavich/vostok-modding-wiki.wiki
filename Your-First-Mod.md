@@ -121,4 +121,6 @@ You've got a mod that loads and runs code. Here's how to start doing real things
 
 **See real mods broken down.** The [ToDOnClock walkthrough](Walkthrough-ToDOnClock) shows how to override game scripts and chain with other mods. The [Item Spawner walkthrough](Walkthrough-Item-Spawner) shows how to build a UI and read game data without touching any game scripts.
 
+**Add player settings to your mod.** The [Mod Configuration Menu (MCM)](https://github.com/DoinkOink/Mod-Configuration-Menu-Road-To-Vostok/wiki) by DoinkOink lets you give players an in-game settings UI for your mod (keybinds, toggles, sliders, etc.).
+
 **Know how to package and publish.** [Mod Structure](Mod-Structure) covers the `mod.txt` format and packaging rules. [Publishing](Publishing) covers uploading to ModWorkshop.

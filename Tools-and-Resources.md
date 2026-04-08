@@ -7,6 +7,9 @@ Everything you need to decompile, build, test, and publish Vostok mods.
 **Mod Loader**
 - [Metro Mod Loader on ModWorkshop](https://modworkshop.net/mod/55623) - the community mod loader this wiki covers
 
+**Community Mods for Mod Developers**
+- [Mod Configuration Menu (MCM)](https://modworkshop.net/mod/53713) by DoinkOink - gives your mod an in-game settings UI (sliders, toggles, keybinds, dropdowns, color pickers). Players configure your mod from the settings menu instead of editing files. [MCM Wiki](https://github.com/DoinkOink/Mod-Configuration-Menu-Road-To-Vostok/wiki) has the full integration guide
+
 **Decompiling**
 - [GDRE Tools / gdsdecomp](https://github.com/GDRETools/gdsdecomp) - GUI tool to decompile Godot games. Supports 2.x through 4.x
 - [GodotPckTool](https://github.com/hhyyrylainen/GodotPckTool) - CLI tool for extracting and inspecting PCK files
