@@ -4,26 +4,27 @@ Hey, welcome! If you've been curious about modding Road to Vostok, you're in the
 
 RTV runs on the Godot Engine, and the dev has said he'll never encrypt the game or block modding. The community has taken that and run with it. This wiki is here to help you join in, whether you've never modded anything before or you're an experienced Godot developer.
 
-**Just want to play with mods?** [Getting Started](Getting-Started) has you set up in about 5 minutes. Download, drop files in a folder, play.
+**Just want to play with mods?** [Installing Mods](Installing-Mods) gets you set up in about 5 minutes. Download, drop files in a folder, play.
 
-**Want to make mods?** A mod is just a zip file with your files in it. The mod loader layers your zip on top of the base game at runtime, so you only ship what you're changing or adding. No special tools, no massive builds, no SDK. A simple mod can be put together in an afternoon.
+**Want to make mods?** [Your First Mod](Your-First-Mod) walks you through building a working mod from scratch. It's three files. No special tools, no massive builds, no SDK.
 
 ---
 
 ## Pages
 
-### Setup
+### Getting Started
 | Page | What's in it |
 |------|-------------|
-| [Getting Started](Getting-Started) | Install the mod loader, drop in a mod, play |
-| [Decompiling the Game](Decompiling-the-Game) | Pull apart the .pck to see how the game works |
+| [Installing Mods](Installing-Mods) | Install the mod loader, drop in a mod, play |
+| [Your First Mod](Your-First-Mod) | Build a working mod from scratch (hello world) |
+| [Decompiling the Game](Decompiling-the-Game) | Extract the game's source so you can see what to mod |
 
 ### Learn
 | Page | What's in it |
 |------|-------------|
 | [Core Concepts](Core-Concepts) | Virtual filesystem, resource packs, `take_over_path()`, autoloads, preload timing |
 | [Mod Structure](Mod-Structure) | File layout, `mod.txt` format, packaging |
-| [Modding Techniques](Modding-Techniques) | Asset replacement, autoloads, script overrides, with real code |
+| [Modding Techniques](Modding-Techniques) | Asset replacement, autoloads, script overrides, loading custom files |
 
 ### Compatibility & Publishing
 | Page | What's in it |
