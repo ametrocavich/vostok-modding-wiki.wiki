@@ -74,11 +74,26 @@ Windows tools sometimes write `mods\MyMod\Main.gd` instead of `mods/MyMod/Main.g
 
 ## FAQ
 
-### Do I need to make a PCK file? Won't that be huge?
+### Do I need to replace the whole game PCK to make a mod?
 
-Nope! You don't need PCK at all. Just use a regular `.zip` file (or rename it to `.vmz`). That's what almost every Vostok mod uses. A typical script mod is a few KB zipped. Even mods with custom scenes are usually well under a megabyte. No special tools needed, just right-click and compress.
+No! This is a really common misconception. You do **not** copy or replace the game's `.pck` file. That file is huge because it contains the entire game. Your mod should only contain the specific files you're changing.
 
-PCK is Godot's native binary format and it *works*, but it's uncompressed (so actually bigger than zip) and requires Godot's export tools to create. There's really no reason to use it for most mods.
+For example, if you're making a translation mod, you don't need to repackage the whole game with your translated files. Instead, you just put the translated files into a small `.zip` or `.vmz` at the same `res://` paths as the originals. When the mod loader mounts your zip, your files override just those specific resources. Everything else still loads from the game's original PCK untouched.
+
+```
+❌ Wrong approach (huge file):
+   Copy the entire game PCK, edit it, redistribute a 2GB+ file
+
+✅ Right approach (tiny file):
+   MyTranslationMod.zip
+   ├── mod.txt
+   └── translations/
+       └── messages.en.translation    ← only the files you changed
+```
+
+Your mod zip only needs to contain the files you're actually modifying or adding. A translation mod, a script mod, a texture swap, whatever it is, the zip is usually a few KB to a few MB at most. The mod loader handles layering your changes on top of the base game at runtime.
+
+See [Core Concepts](Core-Concepts) for how this layering works, or [Modding Techniques](Modding-Techniques) for specific examples.
 
 ### Can I use class_name in my scripts?
 

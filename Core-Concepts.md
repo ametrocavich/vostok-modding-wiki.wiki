@@ -18,18 +18,22 @@ Game's res://                     Mod's res://
 └── ...
 ```
 
-## Mod Archives: Just Use ZIP
+## You Don't Replace the Game's PCK
 
-A common question people have is "do I need to package my mod as a PCK file? Won't that make it huge?" Nope. **You do not need PCK files.** Regular `.zip` files work great and are what almost every Vostok mod uses.
+This trips people up early on, so let's get it out of the way: **you do not touch, copy, or replace the game's `.pck` file.** That file is the entire game bundled into one big archive. Your mod is a separate, tiny archive that sits alongside it.
+
+When the mod loader mounts your mod's zip, your files get layered on top of the game's existing files. If your zip contains `res://Scripts/Weapon.gd`, that file overrides the game's version of `Weapon.gd` at runtime. Everything you *didn't* include still loads from the original game PCK as normal. You only ship what you changed.
+
+This means a translation mod is just the translated files. A weapon rebalance mod is just the modified weapon script. A texture pack is just the new textures. Your mod zip ends up being a few KB to maybe a few MB, not gigabytes.
+
+### What format should my mod be?
 
 | Format | When to use it |
 |--------|-------|
-| `.zip` / `.vmz` | **This is what you want.** Standard zip, compressed, small, easy to make and inspect. `.vmz` is just a renamed `.zip` (community convention). |
-| `.pck` | Godot's native binary format. You *can* use it, but there's rarely a reason to. It's uncompressed (bigger files) and you need Godot's export tools to create one. |
+| `.zip` / `.vmz` | **Use this.** Standard zip, compressed, small. Easy to create (right-click → compress) and easy to inspect. `.vmz` is just a renamed `.zip`, it's the community convention for Vostok mods. |
+| `.pck` | Godot's native binary format. It works with the mod loader, but it's uncompressed (so actually bigger than zip) and you need Godot's export tools to create one. There's rarely a reason to use it. |
 
-A script-only mod might be 5-50 KB as a zip. Even mods with custom scenes and textures are usually well under a megabyte. You're just zipping up some text files and maybe a few resources.
-
-The mod loader uses `ProjectSettings.load_resource_pack(path)` to mount these. Once mounted, their contents become part of `res://`. Both formats work identically at runtime.
+The mod loader uses `ProjectSettings.load_resource_pack(path)` to mount both formats. They work identically at runtime.
 
 A few things to be aware of:
 - Resource packs can't be unloaded at runtime, so removing a mod means restarting the game
