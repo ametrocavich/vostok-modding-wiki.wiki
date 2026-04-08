@@ -30,7 +30,7 @@ The exception: if you're intentionally replacing a game file (like a texture), p
 
 Uses Godot's ConfigFile format (basically INI). Three sections:
 
-### [mod] — Required
+### [mod]: Required
 
 ```ini
 [mod]
@@ -47,7 +47,7 @@ priority=0
 | `version` | For updates | Semver string like `1.2.3`. Needed for auto-update checking |
 | `priority` | No | Load order weight. Higher = loads later = wins conflicts. Default `0` |
 
-### [autoload] — Optional
+### [autoload]: Optional
 
 ```ini
 [autoload]
@@ -57,7 +57,7 @@ MyModConfig="res://mods/MyMod/Config.gd"
 
 Each entry creates a node with that key name, running the script or scene you point to. Scripts should extend `Node`. You can also point to a `.tscn` PackedScene.
 
-### [updates] — Optional
+### [updates]: Optional
 
 ```ini
 [updates]
@@ -85,7 +85,7 @@ If your mod doesn't show up in the launcher, this is almost always why.
 |--------|-------|
 | `.zip` | Standard. Must use forward-slash paths internally |
 | `.vmz` | Just a renamed `.zip`. Community convention |
-| `.pck` | Mounted silently — no mod.txt parsing, no autoloads, no UI |
+| `.pck` | Mounted silently; no mod.txt parsing, no autoloads, no UI |
 
 ### The backslash bug
 
@@ -97,7 +97,7 @@ If your mod has `.tscn` scene files, Godot needs the exported/imported versions 
 
 ## Mods Without mod.txt
 
-Archives without `mod.txt` still get mounted as resource packs — their files enter `res://` and can replace game assets. But there won't be any autoloads, no name in the UI, no update checking, and no priority control. Fine for simple texture swaps, limiting for anything else.
+Archives without `mod.txt` still get mounted as resource packs; their files enter `res://` and can replace game assets. But there won't be any autoloads, no name in the UI, no update checking, and no priority control. Fine for simple texture swaps, limiting for anything else.
 
 ## Dev Workflow
 
@@ -107,5 +107,5 @@ For full testing: zip → drop in `mods/` → launch → check `modloader_confli
 
 ## What Next?
 
-- [Modding Techniques](Modding-Techniques) — the three patterns for building mods
-- [Compatibility Guide](Compatibility-Guide) — playing nice with other mods
+- [Modding Techniques](Modding-Techniques); the three patterns for building mods
+- [Compatibility Guide](Compatibility-Guide); playing nice with other mods

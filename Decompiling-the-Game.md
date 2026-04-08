@@ -20,7 +20,7 @@ CLI alternative if you want to script things or just prefer the terminal.
 
 - **Download:** [github.com/hhyyrylainen/GodotPckTool](https://github.com/hhyyrylainen/GodotPckTool)
 - `godotpcktool "C:\path\to\Road to Vostok Demo.pck" --action extract --output "C:\path\to\output"`
-- Extracts files but doesn't decompile GDScript bytecode — you'll get `.gdc` files. Use GDRE Tools to convert those.
+- Extracts files but doesn't decompile GDScript bytecode; you'll get `.gdc` files. Use GDRE Tools to convert those.
 
 ## Walkthrough: Full Recovery
 
@@ -35,9 +35,9 @@ CLI alternative if you want to script things or just prefer the terminal.
 
 ### Opening It in the Editor
 
-1. Grab the Godot version that matches the game's engine (GDRE Tools tells you which one — it's Godot 4.6.1 as of early 2026)
+1. Grab the Godot version that matches the game's engine (GDRE Tools tells you which one; it's Godot 4.6.1 as of early 2026)
 2. Open Godot, click Import, find your decompiled folder, open `project.godot`
-3. First open takes a while — the editor re-imports all the textures and mip-maps
+3. First open takes a while; the editor re-imports all the textures and mip-maps
 
 You can't actually run the game from the editor (it'll crash), but you can poke around the scene trees, read scripts, and inspect resources. Think of it as a research tool.
 
@@ -48,7 +48,7 @@ You can't actually run the game from the editor (it'll crash), but you can poke 
 | `Scripts/Database.gd` | Every item, scene path, and preload in the game. Look here first for item mods |
 | `Scripts/Character.gd` | Player movement, stamina, health |
 | `Scripts/Weapon.gd` | Firing, reloading, recoil |
-| `Scripts/HUD.gd` | Tooltip display, UI state — probably the most-modded file |
+| `Scripts/HUD.gd` | Tooltip display, UI state; probably the most-modded file |
 | `Scripts/Pickup.gd` | Item interactions, inventory tooltips |
 | `Scripts/Interface.gd` | Inventory grid, item creation, context menus |
 | `Scripts/AI.gd` | Enemy behavior |
@@ -66,9 +66,9 @@ Look for changed method signatures (breaks your `super()` calls), renamed or mov
 
 ## Tips
 
-Keep the decompiled project around — you'll reference it all the time. Don't edit those files directly, they're just for reading. Use your editor's search-in-files when you need to trace how something works. And always check `Database.gd` first if you're doing anything with items.
+Keep the decompiled project around; you'll reference it all the time. Don't edit those files directly, they're just for reading. Use your editor's search-in-files when you need to trace how something works. And always check `Database.gd` first if you're doing anything with items.
 
 ## What Next?
 
-- [Core Concepts](Core-Concepts) — how the decompiled code connects to modding
-- [Modding Techniques](Modding-Techniques) — put what you've learned into practice
+- [Core Concepts](Core-Concepts); how the decompiled code connects to modding
+- [Modding Techniques](Modding-Techniques); put what you've learned into practice

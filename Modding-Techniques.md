@@ -18,11 +18,11 @@ That's literally it.
 
 ### The .remap / .import thing
 
-Most game assets get processed by Godot's import system — the original `.png` becomes a `.png.import` plus an engine-optimized binary. Dropping in a raw `.png` might not work if the game references the imported version. Use [ModZipExporter](https://github.com/Ryhon0/ModZipExporter) to export replacements in the right format, or [decompile the game](Decompiling-the-Game) to understand the import structure.
+Most game assets get processed by Godot's import system; the original `.png` becomes a `.png.import` plus an engine-optimized binary. Dropping in a raw `.png` might not work if the game references the imported version. Use [ModZipExporter](https://github.com/Ryhon0/ModZipExporter) to export replacements in the right format, or [decompile the game](Decompiling-the-Game) to understand the import structure.
 
 ## Technique 2: Autoload Scripts
 
-Autoloads are singleton nodes that live alongside the game. Use them to add new stuff without touching existing code — UI overlays, background systems, keybinds, or as the entry point for script overrides.
+Autoloads are singleton nodes that live alongside the game. Use them to add new stuff without touching existing code; UI overlays, background systems, keybinds, or as the entry point for script overrides.
 
 ### Basic example
 
@@ -98,7 +98,7 @@ This is where it gets powerful. Override any game script to change behavior, add
 
 Every script override follows the same steps:
 
-**Write the override script** — extends the original by file path:
+**Write the override script**: extends the original by file path:
 
 ```gdscript
 # mods/MyMod/WeaponOverride.gd
@@ -109,7 +109,7 @@ func PlayFireAudio():
     print("Bang!")
 ```
 
-**Write the loader** — autoload that registers the override:
+**Write the loader**: autoload that registers the override:
 
 ```gdscript
 # mods/MyMod/Main.gd
@@ -151,7 +151,7 @@ func _process(delta):
     # your additions here
 ```
 
-If you skip `super()`, you break the override chain — other mods that also override this script will have their code silently dropped. The mod loader's compatibility analyzer flags this as `NO SUPER`.
+If you skip `super()`, you break the override chain; other mods that also override this script will have their code silently dropped. The mod loader's compatibility analyzer flags this as `NO SUPER`.
 
 ### Override multiple scripts
 
@@ -167,7 +167,7 @@ func _ready():
 
 ### Adding new stuff
 
-Your override is a full subclass — you can add variables, methods, whatever:
+Your override is a full subclass; you can add variables, methods, whatever:
 
 ```gdscript
 extends "res://Scripts/Weapon.gd"
@@ -194,10 +194,10 @@ Your Mod's Script
 
 ### What you can't do
 
-- Override `class_name` scripts more than once — Godot 4 bug [#83542](https://github.com/godotengine/godot/issues/83542)
+- Override `class_name` scripts more than once; Godot 4 bug [#83542](https://github.com/godotengine/godot/issues/83542)
 - Redefine variables or constants from the parent script
 - Override `_init()` without double-execution issues
-- Override preloaded scripts — if the game used `preload()`, the old version is cached
+- Override preloaded scripts; if the game used `preload()`, the old version is cached
 
 ## Choosing Your Approach
 
@@ -214,6 +214,6 @@ Most real mods mix these. The [Item Spawner walkthrough](Walkthrough-Item-Spawne
 
 ## What Next?
 
-- [Compatibility Guide](Compatibility-Guide) — make your overrides play nice
-- [Walkthrough: Item Spawner](Walkthrough-Item-Spawner) — autoloads in action
-- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) — override chaining in action
+- [Compatibility Guide](Compatibility-Guide); make your overrides play nice
+- [Walkthrough: Item Spawner](Walkthrough-Item-Spawner); autoloads in action
+- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock); override chaining in action

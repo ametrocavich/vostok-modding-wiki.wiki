@@ -10,7 +10,7 @@ Quick sanity check:
 - [ ] `name`, `id`, and `version` are set
 - [ ] Archive uses forward-slash paths (not Windows backslashes)
 - [ ] No leftover debug `print()` spam in the log
-- [ ] Ran the compatibility analyzer — no critical warnings
+- [ ] Ran the compatibility analyzer; no critical warnings
 - [ ] Tested with at least one other popular mod installed
 - [ ] Archive is `.vmz` or `.zip`
 
@@ -28,7 +28,7 @@ Quick sanity check:
 
 The mod loader can check ModWorkshop for newer versions and offer downloads. To hook this up:
 
-Find your ModWorkshop ID — it's the number in your mod's URL:
+Find your ModWorkshop ID; it's the number in your mod's URL:
 ```
 https://modworkshop.net/mod/55672/edit
                             ^^^^^
@@ -40,7 +40,7 @@ Add it to `mod.txt`:
 modworkshop=55672
 ```
 
-Auto-updates are disabled by default in the mod loader — users opt in by enabling them. When enabled, the loader compares your `mod.txt` version against what's on ModWorkshop and downloads updates if there's a newer one.
+Auto-updates are disabled by default in the mod loader; users opt in by enabling them. When enabled, the loader compares your `mod.txt` version against what's on ModWorkshop and downloads updates if there's a newer one.
 
 ## Pushing Updates
 
@@ -50,7 +50,7 @@ Auto-updates are disabled by default in the mod loader — users opt in by enabl
 4. Click the radio button next to the latest version to make it active
 5. Set the version name via the gear menu to match your `mod.txt` version
 
-Keep the ModWorkshop version string in sync with your `mod.txt` version — a mismatch causes unnecessary downloads.
+Keep the ModWorkshop version string in sync with your `mod.txt` version; a mismatch causes unnecessary downloads.
 
 ## Versioning
 
@@ -62,7 +62,7 @@ Keep the ModWorkshop version string in sync with your `mod.txt` version — a mi
 1.0.0 → 2.0.0   Breaking change
 ```
 
-When a game update breaks your mod and you just need to fix compatibility, bump the patch version and note the game build in your changelog: `1.0.1 — Updated for RTV Demo build 2025.03.15`
+When a game update breaks your mod and you just need to fix compatibility, bump the patch version and note the game build in your changelog: `1.0.1; Updated for RTV Demo build 2025.03.15`
 
 ## Write a Decent Description
 
@@ -72,4 +72,4 @@ Nobody reads walls of text, but the people who need this info really need it.
 
 ## What Next?
 
-- [Troubleshooting](Troubleshooting) — common issues and fixes
+- [Troubleshooting](Troubleshooting); common issues and fixes

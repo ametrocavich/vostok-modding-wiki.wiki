@@ -1,6 +1,6 @@
 # Walkthrough: The ToDOnClock Mod
 
-This breaks down **ToDOnClock** ("Show ToD When Looking At Alarm Clock") — a small mod that demonstrates script override chaining, the dual-tooltip gotcha, and how a tiny mod can sit cleanly on top of a huge overhaul.
+This breaks down **ToDOnClock** ("Show ToD When Looking At Alarm Clock"); a small mod that demonstrates script override chaining, the dual-tooltip gotcha, and how a tiny mod can sit cleanly on top of a huge overhaul.
 
 ## What It Does
 
@@ -72,7 +72,7 @@ func overrideScript(overrideScriptPath: String):
 
 Standard pattern. Register two overrides, free yourself. Nothing to stick around for.
 
-## AlarmClock.gd — Inventory Tooltip
+## AlarmClock.gd: Inventory Tooltip
 
 ```gdscript
 extends "res://Scripts/Pickup.gd"
@@ -93,9 +93,9 @@ func UpdateTooltip():
         gameData.tooltip += " (" + GetToD() + ")"
 ```
 
-Extends by file path (not class name), runs `super()` first so the base tooltip text is set, then appends the time — but only for alarm clocks. `Simulation.time` is the game's internal time-of-day value.
+Extends by file path (not class name), runs `super()` first so the base tooltip text is set, then appends the time; but only for alarm clocks. `Simulation.time` is the game's internal time-of-day value.
 
-## HUD.gd — World Tooltip (The Tricky One)
+## HUD.gd: World Tooltip (The Tricky One)
 
 ```gdscript
 extends "res://Scripts/HUD.gd"
@@ -159,7 +159,7 @@ Without ImmersiveXP? Chain is just ToDOnClock → Vanilla. Works the same way.
 
 **Call `super()` first** in lifecycle methods. Let the chain run, then modify the result.
 
-**Read the game's code.** The dual-tooltip system means one override isn't enough — you need to decompile and find all the relevant code paths.
+**Read the game's code.** The dual-tooltip system means one override isn't enough; you need to decompile and find all the relevant code paths.
 
 **Self-destructing autoloads** are clean. Don't leave nodes in the tree if they're not doing anything.
 
@@ -167,5 +167,5 @@ Without ImmersiveXP? Chain is just ToDOnClock → Vanilla. Works the same way.
 
 ## What Next?
 
-- [Compatibility Guide](Compatibility-Guide) — the full picture on compatible mods
-- [Publishing](Publishing) — get it on ModWorkshop
+- [Compatibility Guide](Compatibility-Guide); the full picture on compatible mods
+- [Publishing](Publishing); get it on ModWorkshop

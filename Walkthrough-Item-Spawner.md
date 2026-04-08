@@ -1,6 +1,6 @@
 # Walkthrough: The Item Spawner Mod
 
-This walks through the **Item Spawner Compatibility Edition** — a published mod that adds a searchable in-game UI to spawn any item. It shows how to build a mod that reads game internals without overriding any scripts, making it compatible with basically everything.
+This walks through the **Item Spawner Compatibility Edition**: a published mod that adds a searchable in-game UI to spawn any item. It shows how to build a mod that reads game internals without overriding any scripts, making it compatible with basically everything.
 
 ## What It Does
 
@@ -32,7 +32,7 @@ ItemSpawner="res://mods/ItemSpawner/ItemSpawner.tscn"
 modworkshop=55672
 ```
 
-Key decisions here: it's a scene-based autoload (`.tscn`, not `.gd`) so we get a pre-built UI tree. And there are zero script overrides — the mod reads game data but never calls `take_over_path()`. That means it works alongside every other mod without conflicts.
+Key decisions here: it's a scene-based autoload (`.tscn`, not `.gd`) so we get a pre-built UI tree. And there are zero script overrides; the mod reads game data but never calls `take_over_path()`. That means it works alongside every other mod without conflicts.
 
 ## CanvasLayer Root
 
@@ -46,7 +46,7 @@ extends CanvasLayer
 @export var categoriesButton: OptionButton
 ```
 
-The `@export` vars are wired to child nodes in the `.tscn`. Using a `CanvasLayer` means we don't touch any game UI scripts — our UI just floats on top.
+The `@export` vars are wired to child nodes in the `.tscn`. Using a `CanvasLayer` means we don't touch any game UI scripts; our UI just floats on top.
 
 ## Input Handling
 
@@ -107,7 +107,7 @@ func _collect_itemdata_entries(dedupe: Dictionary) -> void:
         })
 ```
 
-Every access is guarded — `typeof()` check, `"field" in obj`, null checks. This is how you write code that survives database restructures between game versions.
+Every access is guarded; `typeof()` check, `"field" in obj`, null checks. This is how you write code that survives database restructures between game versions.
 
 ### Fallback: Scene crawling
 
@@ -189,7 +189,7 @@ func _spawn_scene_for_context_place(scene: PackedScene) -> bool:
 
 **No script overrides = no conflicts.** This mod reads game state but never modifies game scripts. It works alongside everything.
 
-**Defensive coding is the whole game in EA.** Every property access is guarded. The `_safe_call()` pattern wraps `has_method()` + `callv()` into one utility — use it whenever you call game methods that might be renamed in an update:
+**Defensive coding is the whole game in EA.** Every property access is guarded. The `_safe_call()` pattern wraps `has_method()` + `callv()` into one utility; use it whenever you call game methods that might be renamed in an update:
 
 ```gdscript
 func _safe_call(obj, method_name: String, args: Array = []) -> Variant:
@@ -204,5 +204,5 @@ func _safe_call(obj, method_name: String, args: Array = []) -> Variant:
 
 ## What Next?
 
-- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock) — script override chaining example
-- [Publishing](Publishing) — get your mod on ModWorkshop
+- [Walkthrough: ToDOnClock](Walkthrough-ToDOnClock); script override chaining example
+- [Publishing](Publishing); get your mod on ModWorkshop

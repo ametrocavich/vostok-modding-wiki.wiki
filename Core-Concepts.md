@@ -25,17 +25,17 @@ Godot supports two archive formats:
 | Format | Notes |
 |--------|-------|
 | `.pck` | Godot's native format. Uncompressed, fast. Needs Godot tools to make. |
-| `.zip` / `.vmz` | Standard zip. Compressed. Easy to create and inspect. `.vmz` is just a renamed `.zip` — it's the community convention for Vostok mods. |
+| `.zip` / `.vmz` | Standard zip. Compressed. Easy to create and inspect. `.vmz` is just a renamed `.zip`; it's the community convention for Vostok mods. |
 
 The mod loader uses `ProjectSettings.load_resource_pack(path)` to mount these. Once mounted, their contents become part of `res://`.
 
 Some things to know:
-- Resource packs **can't be unloaded** at runtime — you have to restart the game
-- If loading fails, there's no error thrown — the call just silently returns `false`
+- Resource packs **can't be unloaded** at runtime; you have to restart the game
+- If loading fails, there's no error thrown; the call just silently returns `false`
 - PCK files from Godot 3 aren't compatible with Godot 4
 - Load order matters: if two packs have the same file, the last one loaded wins
 
-## `take_over_path()` — Script Replacement
+## `take_over_path()`: Script Replacement
 
 File-level replacement via resource packs works fine for assets, but scripts need special treatment because Godot may have already loaded and cached them. `take_over_path()` tells the engine: "from now on, when anyone asks for the script at this path, give them mine instead."
 
@@ -54,7 +54,7 @@ After that call, every node using `res://Scripts/Weapon.gd` runs your override i
 
 One gotcha: in Godot 4, scripts with `class_name` can only be overridden **once** due to [engine bug #83542](https://github.com/godotengine/godot/issues/83542). If two mods both `take_over_path()` the same `class_name` script, only the last one sticks and the first gets silently dropped.
 
-## Autoloads — Your Mod's Entry Point
+## Autoloads: Your Mod's Entry Point
 
 Autoloads are singleton nodes that Godot adds to `/root/` before any scene loads. They're how your mod gets its foot in the door.
 
@@ -66,15 +66,15 @@ MyMod="res://mods/MyMod/Main.gd"
 
 This creates a node that runs your `Main.gd`. From `_ready()`, you can override game scripts with `take_over_path()`, add child nodes like UI overlays, connect to signals, or access game singletons.
 
-Autoload ordering matters — the mod loader processes mods by priority (then alphabetically), and autoloads run in that order. If your mod depends on another mod's overrides being in place first, set your priority so you load after it.
+Autoload ordering matters; the mod loader processes mods by priority (then alphabetically), and autoloads run in that order. If your mod depends on another mod's overrides being in place first, set your priority so you load after it.
 
 ## The `preload()` Timing Problem
 
-`preload()` loads resources at compile time — before any mod packs are mounted. So if the game uses `preload("res://Scripts/Weapon.gd")`, your mod's replacement won't affect code that already preloaded it.
+`preload()` loads resources at compile time; before any mod packs are mounted. So if the game uses `preload("res://Scripts/Weapon.gd")`, your mod's replacement won't affect code that already preloaded it.
 
-`load()` (runtime) and `take_over_path()` are the modder's tools here — they respect mounted packs because they run later.
+`load()` (runtime) and `take_over_path()` are the modder's tools here; they respect mounted packs because they run later.
 
-`Database.gd` is the big pain point: it preloads every item and scene path in the game. If you replace it, your version needs every single preload path to be valid or the whole script fails to parse. This is why `take_over_path()` exists as a separate mechanism — it patches the engine's script cache after loading, working around preload.
+`Database.gd` is the big pain point: it preloads every item and scene path in the game. If you replace it, your version needs every single preload path to be valid or the whole script fails to parse. This is why `take_over_path()` exists as a separate mechanism; it patches the engine's script cache after loading, working around preload.
 
 ## How It All Fits Together
 
@@ -100,5 +100,5 @@ Here's what happens when you launch the game with mods:
 
 ## What Next?
 
-- [Mod Structure](Mod-Structure) — the `mod.txt` format and how to package your mod
-- [Modding Techniques](Modding-Techniques) — putting these concepts to work
+- [Mod Structure](Mod-Structure); the `mod.txt` format and how to package your mod
+- [Modding Techniques](Modding-Techniques); putting these concepts to work

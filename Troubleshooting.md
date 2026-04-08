@@ -16,10 +16,10 @@ Wrong:  MyMod/mod.txt, MyMod/mods/, ...
 Check the log: `%AppData%\Road to Vostok Demo\logs\godot.log`
 
 Usual suspects:
-- Backslash paths in the ZIP — Godot silently fails. Re-pack with 7-Zip
-- Script extends a path that doesn't exist anymore — the game updated and something moved
+- Backslash paths in the ZIP; Godot silently fails. Re-pack with 7-Zip
+- Script extends a path that doesn't exist anymore; the game updated and something moved
 - You replaced `Database.gd` and a `preload()` path doesn't resolve
-- Two mods overriding the same `class_name` script — [engine bug #83542](https://github.com/godotengine/godot/issues/83542)
+- Two mods overriding the same `class_name` script; [engine bug #83542](https://github.com/godotengine/godot/issues/83542)
 
 ### Script override does nothing
 
@@ -32,7 +32,7 @@ Usual suspects:
 3. Is your `extends` path right? Must be the full `res://` path:
    ```gdscript
    extends "res://Scripts/Weapon.gd"    # right
-   extends Weapon                         # wrong — class_name
+   extends Weapon                         # wrong; class_name
    ```
 4. Is another mod winning the conflict? Check `modloader_conflicts.txt`
 
@@ -52,7 +52,7 @@ func _process(delta):
 
 ### Tooltip works in inventory but not when looking at items
 
-RTV has two tooltip systems — `Pickup.UpdateTooltip()` for inventory, `HUD._physics_process()` for looking at world items. You need to override both. The [ToDOnClock walkthrough](Walkthrough-ToDOnClock) has a working example.
+RTV has two tooltip systems; `Pickup.UpdateTooltip()` for inventory, `HUD._physics_process()` for looking at world items. You need to override both. The [ToDOnClock walkthrough](Walkthrough-ToDOnClock) has a working example.
 
 ### Game updated and mod broke
 
@@ -64,7 +64,7 @@ RTV has two tooltip systems — `Pickup.UpdateTooltip()` for inventory, `HUD._ph
 
 ### Works alone but crashes with other mods
 
-Check `modloader_conflicts.txt` for `SCRIPT CONFLICT` (two mods claiming the same path — hard conflict), `CHAIN BROKEN` (someone's not calling `super()`), or `DATABASE OVERRIDE` (preload timing issue). `CHAIN BROKEN` means someone needs to add `super()` calls. `SCRIPT CONFLICT` means the mods are fundamentally incompatible unless one gets redesigned.
+Check `modloader_conflicts.txt` for `SCRIPT CONFLICT` (two mods claiming the same path; hard conflict), `CHAIN BROKEN` (someone's not calling `super()`), or `DATABASE OVERRIDE` (preload timing issue). `CHAIN BROKEN` means someone needs to add `super()` calls. `SCRIPT CONFLICT` means the mods are fundamentally incompatible unless one gets redesigned.
 
 ### ZIP has backslash paths
 
@@ -74,7 +74,7 @@ Windows tools sometimes write `mods\MyMod\Main.gd` instead of `mods/MyMod/Main.g
 
 ### Can I use class_name in my scripts?
 
-In your own mod scripts, yes — but know that `class_name` scripts can only be overridden once in Godot 4 ([bug #83542](https://github.com/godotengine/godot/issues/83542)). If you give your scripts a `class_name`, other mods can't override them.
+In your own mod scripts, yes; but know that `class_name` scripts can only be overridden once in Godot 4 ([bug #83542](https://github.com/godotengine/godot/issues/83542)). If you give your scripts a `class_name`, other mods can't override them.
 
 ### Can I add new scenes or resources?
 
@@ -94,7 +94,7 @@ The mod loader targets Windows. The core Godot techniques (PCK mounting, script 
 
 ### Where are mod settings saved?
 
-`%AppData%\Road to Vostok Demo\mod_config.cfg` — stores which mods are enabled and their priorities.
+`%AppData%\Road to Vostok Demo\mod_config.cfg`; stores which mods are enabled and their priorities.
 
 ### Can I use C#?
 
@@ -102,7 +102,7 @@ RTV uses the standard (non-.NET) Godot 4 build. GDScript only.
 
 ## Debug Tricks
 
-**Print debugging** — `print()` output goes to `%AppData%\Road to Vostok Demo\logs\godot.log`
+**Print debugging**: `print()` output goes to `%AppData%\Road to Vostok Demo\logs\godot.log`
 
 **Dump the scene tree:**
 ```gdscript
@@ -112,14 +112,14 @@ func _ready():
 
 **Check if an override is active:**
 ```gdscript
-# Use load(), NOT preload() — preload is compile-time
+# Use load(), NOT preload(); preload is compile-time
 var weapon = load("res://Scripts/Weapon.gd")
 print(weapon.resource_path)
 ```
 
-**The conflict report** at `%AppData%\Road to Vostok Demo\modloader_conflicts.txt` is the single most useful debugging tool. Load order, file conflicts, chain analysis, warnings — it's all in there.
+**The conflict report** at `%AppData%\Road to Vostok Demo\modloader_conflicts.txt` is the single most useful debugging tool. Load order, file conflicts, chain analysis, warnings; it's all in there.
 
 ## What Next?
 
-- [Tools & Resources](Tools-and-Resources) — downloads and links
-- [Decompiling the Game](Decompiling-the-Game) — dig into game code
+- [Tools & Resources](Tools-and-Resources); downloads and links
+- [Decompiling the Game](Decompiling-the-Game); dig into game code
