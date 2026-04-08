@@ -11,7 +11,7 @@ This is the quick version. Nothing complicated here, just a few files in the rig
 ## Install the Mod Loader
 
 1. Download the latest release from [ModWorkshop](https://modworkshop.net/mod/55623). You'll get two files: `override.cfg` and `modloader.gd`
-2. Put `override.cfg` in your game install folder; right-click Road to Vostok in Steam → Manage → Browse local files, and drop it next to the game .exe
+2. Put `override.cfg` in your game install folder. Right-click Road to Vostok in Steam → Manage → Browse local files, and drop it next to the game .exe
 3. Put `modloader.gd` in `%APPDATA%/Road to Vostok Demo/`; hit Win+R and paste that path
 
 Done. That's the whole install.
@@ -36,7 +36,7 @@ Road to Vostok Demo/
 2. Drop the `.vmz` or `.zip` file into `mods/`
 3. Launch the game
 
-The mod loader UI pops up before the main menu. You'll see your mod listed; check the box to enable it, hit Launch.
+The mod loader UI pops up before the main menu. You'll see your mod listed. Check the box to enable it and hit Launch.
 
 ## Check That It Worked
 
@@ -52,7 +52,15 @@ Errors? Check [Troubleshooting](Troubleshooting).
 
 ## What's Actually Happening
 
-When Godot starts, it reads `override.cfg` from the game directory. That file tells it to load `modloader.gd` as an autoload; a script that runs before everything else. The mod loader then scans `mods/`, shows the launcher UI, waits for you to pick your mods and hit Launch, mounts each mod's archive into Godot's virtual filesystem, creates autoload nodes from each mod's `mod.txt`, and kicks off the game.
+When Godot starts, it reads `override.cfg` from the game directory. That file tells it to load `modloader.gd` as an autoload, which is a script that runs before everything else.
+
+From there, the mod loader:
+1. Scans `mods/` for archives
+2. Shows the launcher UI
+3. Waits for you to pick your mods and hit Launch
+4. Mounts each mod's archive into Godot's virtual filesystem
+5. Creates autoload nodes from each mod's `mod.txt`
+6. Starts the game
 
 For the deeper technical picture, see [Core Concepts](Core-Concepts).
 

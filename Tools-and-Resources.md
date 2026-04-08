@@ -5,7 +5,7 @@ Everything you need to decompile, build, test, and publish Vostok mods.
 ## Tools
 
 **Mod Loader**
-- **Metro Mod Loader**: the community mod loader this wiki covers
+- [Metro Mod Loader on ModWorkshop](https://modworkshop.net/mod/55623) - the community mod loader this wiki covers
 
 **Decompiling**
 - [GDRE Tools / gdsdecomp](https://github.com/GDRETools/gdsdecomp) - GUI tool to decompile Godot games. Supports 2.x through 4.x
@@ -16,7 +16,7 @@ Everything you need to decompile, build, test, and publish Vostok mods.
 - [Godot PCK Explorer](https://dmitriysalnikov.itch.io/godot-pck-explorer) - browse and extract PCK contents without the editor
 
 **Development**
-- [Godot Engine](https://godotengine.org/download/) - match the game's version (check GDRE Tools' output; as of early 2026 it's 4.6.1)
+- [Godot Engine](https://godotengine.org/download/) - match the game's version (check GDRE Tools' output, currently early 2026 it's 4.6.1)
 - [VS Code](https://code.visualstudio.com/) with the [GDScript extension](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools) - syntax highlighting and autocomplete
 - [7-Zip](https://www.7-zip.org/) - creates ZIPs with forward-slash paths (avoids the backslash bug)
 
@@ -39,7 +39,7 @@ Everything you need to decompile, build, test, and publish Vostok mods.
 
 ## Known Godot Bugs
 
-- [#83542; take_over_path + class_name](https://github.com/godotengine/godot/issues/83542) - scripts with `class_name` can only be overridden once. This is the big one.
+- [#83542 - take_over_path + class_name](https://github.com/godotengine/godot/issues/83542) - scripts with `class_name` can only be overridden once. This is the big one.
 - [Godot Mod Loader #338](https://github.com/GodotModding/godot-mod-loader/issues/338) - related discussion on class_name limitations
 
 ## File Paths

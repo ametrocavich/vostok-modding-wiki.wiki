@@ -1,6 +1,6 @@
 # Walkthrough: The ToDOnClock Mod
 
-This breaks down **ToDOnClock** ("Show ToD When Looking At Alarm Clock"); a small mod that demonstrates script override chaining, the dual-tooltip gotcha, and how a tiny mod can sit cleanly on top of a huge overhaul.
+This breaks down **ToDOnClock** ("Show ToD When Looking At Alarm Clock"), a small mod that demonstrates script override chaining, the dual-tooltip gotcha, and how a tiny mod can sit cleanly on top of a huge overhaul.
 
 ## What It Does
 
@@ -31,6 +31,8 @@ ToDOnClock.zip
     ├── HUD.gd           ← world tooltip override
     └── AlarmClock.gd    ← inventory tooltip override
 ```
+
+> **Namespace note:** This mod puts its files under `ToDOnClock/` instead of `mods/ToDOnClock/`. Both work fine, but `mods/YourModName/` (as recommended in [Mod Structure](Mod-Structure)) is safer for avoiding accidental collisions with game paths.
 
 > The mod also ships a `Database.gd` replacement to swap the alarm clock scene. That's a heavier approach (the [Compatibility Guide](Compatibility-Guide) warns about Database.gd overrides). We'll focus on the override chaining pattern here since that's the reusable technique.
 
@@ -93,7 +95,7 @@ func UpdateTooltip():
         gameData.tooltip += " (" + GetToD() + ")"
 ```
 
-Extends by file path (not class name), runs `super()` first so the base tooltip text is set, then appends the time; but only for alarm clocks. `Simulation.time` is the game's internal time-of-day value.
+Extends by file path (not class name), runs `super()` first so the base tooltip text is set, then appends the time, but only for alarm clocks. `Simulation.time` is the game's internal time-of-day value.
 
 ## HUD.gd: World Tooltip (The Tricky One)
 
@@ -159,7 +161,7 @@ Without ImmersiveXP? Chain is just ToDOnClock → Vanilla. Works the same way.
 
 **Call `super()` first** in lifecycle methods. Let the chain run, then modify the result.
 
-**Read the game's code.** The dual-tooltip system means one override isn't enough; you need to decompile and find all the relevant code paths.
+**Read the game's code.** The dual-tooltip system means one override isn't enough. You need to decompile and find all the relevant code paths.
 
 **Self-destructing autoloads** are clean. Don't leave nodes in the tree if they're not doing anything.
 

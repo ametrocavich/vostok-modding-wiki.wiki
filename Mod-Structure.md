@@ -99,7 +99,7 @@ If your mod has `.tscn` scene files, Godot needs the exported/imported versions 
 
 ## Mods Without mod.txt
 
-Archives without `mod.txt` still get mounted as resource packs; their files enter `res://` and can replace game assets. But there won't be any autoloads, no name in the UI, no update checking, and no priority control. Fine for simple texture swaps, limiting for anything else.
+Archives without `mod.txt` still get mounted as resource packs. Their files enter `res://` and can replace game assets. But there won't be any autoloads, no name in the UI, no update checking, and no priority control. Fine for simple texture swaps, limiting for anything else.
 
 ## Dev Workflow
 

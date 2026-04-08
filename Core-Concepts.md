@@ -1,6 +1,6 @@
 # Core Concepts
 
-Don't worry, this isn't as complicated as it looks. There are really just five ideas you need to get, and once they click, the rest of modding makes sense.
+Five concepts. Once you get these, the rest of modding falls into place.
 
 ## The `res://` Virtual Filesystem
 
@@ -18,13 +18,13 @@ Game's res://                     Mod's res://
 └── ...
 ```
 
-## You Don't Replace the Game's PCK
+## Mods Are Layered On Top, Not Baked In
 
-This trips people up early on, so let's get it out of the way: **you do not touch, copy, or replace the game's `.pck` file.** That file is the entire game bundled into one big archive. Your mod is a separate, tiny archive that sits alongside it.
+This trips people up early on, so let's get it out of the way: **you do not touch, copy, or replace the game's `.pck` file.** That file is the entire game bundled into one archive. Your mod is a separate archive that sits alongside it.
 
-When the mod loader mounts your mod's zip, your files get layered on top of the game's existing files. If your zip contains `res://Scripts/Weapon.gd`, that file overrides the game's version of `Weapon.gd` at runtime. Everything you *didn't* include still loads from the original game PCK as normal. You only ship what you changed.
+When the mod loader mounts your mod's zip, your files get layered on top of the game's existing files at runtime. If your zip contains `res://Scripts/Weapon.gd`, that file overrides the game's version of `Weapon.gd`. Everything you *didn't* include still loads from the original game PCK untouched. You only ship the files you changed or added.
 
-This means a translation mod is just the translated files. A weapon rebalance mod is just the modified weapon script. A texture pack is just the new textures. Your mod zip ends up being a few KB to maybe a few MB, not gigabytes.
+How big your mod ends up depends entirely on how much you're changing. A mod that tweaks one script might be a few KB. A mod that overrides dozens of scripts and ships custom assets could be a few MB. Either way, you're only including the files you actually modified, not the whole game. The mod loader takes care of merging your changes with the base game when it runs.
 
 ### What format should my mod be?
 
@@ -71,15 +71,15 @@ MyMod="res://mods/MyMod/Main.gd"
 
 This creates a node that runs your `Main.gd`. From `_ready()`, you can override game scripts with `take_over_path()`, add child nodes like UI overlays, connect to signals, or access game singletons.
 
-Autoload ordering matters; the mod loader processes mods by priority (then alphabetically), and autoloads run in that order. If your mod depends on another mod's overrides being in place first, set your priority so you load after it.
+Autoload ordering matters. The mod loader processes mods by priority (then alphabetically), and autoloads run in that order. If your mod depends on another mod's overrides being in place first, set your priority so you load after it.
 
 ## The `preload()` Timing Problem
 
-`preload()` loads resources at compile time; before any mod packs are mounted. So if the game uses `preload("res://Scripts/Weapon.gd")`, your mod's replacement won't affect code that already preloaded it.
+`preload()` loads resources at compile time, before any mod packs are mounted. So if the game uses `preload("res://Scripts/Weapon.gd")`, your mod's replacement won't affect code that already preloaded it.
 
-`load()` (runtime) and `take_over_path()` are the modder's tools here; they respect mounted packs because they run later.
+`load()` (runtime) and `take_over_path()` are the modder's tools here. They respect mounted packs because they run later.
 
-`Database.gd` is the big pain point: it preloads every item and scene path in the game. If you replace it, your version needs every single preload path to be valid or the whole script fails to parse. This is why `take_over_path()` exists as a separate mechanism; it patches the engine's script cache after loading, working around preload.
+`Database.gd` is the big pain point: it preloads every item and scene path in the game. If you replace it, your version needs every single preload path to be valid or the whole script fails to parse. This is why `take_over_path()` exists as a separate mechanism. It patches the engine's script cache after loading, working around preload.
 
 ## How It All Fits Together
 

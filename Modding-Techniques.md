@@ -1,6 +1,6 @@
 # Modding Techniques
 
-There are really only three things you can do, and they're all pretty straightforward once you see them in action. Most mods combine a couple of these.
+Four techniques cover just about everything you'd want to do. Most mods combine a couple of them.
 
 ## Technique 1: Replacing Assets
 
@@ -18,11 +18,11 @@ That's literally it.
 
 ### The .remap / .import thing
 
-Most game assets get processed by Godot's import system; the original `.png` becomes a `.png.import` plus an engine-optimized binary. Dropping in a raw `.png` might not work if the game references the imported version. Use [ModZipExporter](https://github.com/Ryhon0/ModZipExporter) to export replacements in the right format, or [decompile the game](Decompiling-the-Game) to understand the import structure.
+Most game assets get processed by Godot's import system. The original `.png` becomes a `.png.import` plus an engine-optimized binary. Dropping in a raw `.png` might not work if the game references the imported version. Use [ModZipExporter](https://github.com/Ryhon0/ModZipExporter) to export replacements in the right format, or [decompile the game](Decompiling-the-Game) to understand the import structure.
 
 ## Technique 2: Autoload Scripts
 
-Autoloads are singleton nodes that live alongside the game. Use them to add new stuff without touching existing code; UI overlays, background systems, keybinds, or as the entry point for script overrides.
+Autoloads are singleton nodes that live alongside the game. Use them to add new stuff without touching existing code: UI overlays, background systems, keybinds, or as the entry point for script overrides.
 
 ### Basic example
 
@@ -151,7 +151,7 @@ func _process(delta):
     # your additions here
 ```
 
-If you skip `super()`, you break the override chain; other mods that also override this script will have their code silently dropped. The mod loader's compatibility analyzer flags this as `NO SUPER`.
+If you skip `super()`, you break the override chain. Other mods that also override this script will have their code silently dropped. The mod loader's compatibility analyzer flags this as `NO SUPER`.
 
 ### Override multiple scripts
 
@@ -167,7 +167,7 @@ func _ready():
 
 ### Adding new stuff
 
-Your override is a full subclass; you can add variables, methods, whatever:
+Your override is a full subclass. You can add variables, methods, whatever:
 
 ```gdscript
 extends "res://Scripts/Weapon.gd"
@@ -194,10 +194,60 @@ Your Mod's Script
 
 ### What you can't do
 
-- Override `class_name` scripts more than once; Godot 4 bug [#83542](https://github.com/godotengine/godot/issues/83542)
+- Override `class_name` scripts more than once (Godot 4 bug [#83542](https://github.com/godotengine/godot/issues/83542))
 - Redefine variables or constants from the parent script
 - Override `_init()` without double-execution issues
-- Override preloaded scripts; if the game used `preload()`, the old version is cached
+- Override preloaded scripts. If the game used `preload()`, the old version is already cached
+
+## Technique 4: Loading Custom Files at Runtime
+
+Once the mod loader mounts your zip, every file inside it is accessible through normal `res://` paths. This isn't limited to scripts and scenes. You can ship any file in your mod and read it at runtime: JSON configs, translation data, CSV tables, custom resources, whatever you need.
+
+### Reading a data file
+
+```gdscript
+# Your mod ships a JSON file at mods/MyMod/data.json
+# After the zip is mounted, it's available at res://mods/MyMod/data.json
+
+var file = FileAccess.open("res://mods/MyMod/data.json", FileAccess.READ)
+var json_text = file.get_as_text()
+file.close()
+var data = JSON.parse_string(json_text)
+```
+
+### Loading a Godot resource
+
+```gdscript
+# .tres, .translation, .theme, etc. all work the same way
+var my_resource = load("res://mods/MyMod/custom_data.tres")
+```
+
+### Adding translations
+
+Godot has a built-in `TranslationServer` that handles localization. If your mod ships `.translation` or `.po` files, you can register them at runtime:
+
+```gdscript
+extends Node
+
+func _ready():
+    var translation = load("res://mods/MyTranslation/messages.zh.translation")
+    TranslationServer.add_translation(translation)
+```
+
+Any game code that uses Godot's `tr()` function for its strings will pick up your translations automatically. For strings that are hardcoded in scripts (not going through `tr()`), you'd need to override those specific scripts using the [take_over_path pattern](#technique-3-script-overrides-take_over_path) to swap in translated text.
+
+### Writing to user space
+
+Your mod can also save data (configs, state, logs) to the user directory:
+
+```gdscript
+# user:// maps to %AppData%/Road to Vostok Demo/
+var file = FileAccess.open("user://my_mod_config.json", FileAccess.WRITE)
+file.store_string(JSON.stringify(my_settings))
+file.close()
+```
+
+The key idea is that once your zip is mounted, the files inside are first-class citizens in Godot's filesystem. You don't need PCK files or special export tools. Just put your files in the zip, and `load()` or `FileAccess.open()` them from their `res://` path.
 
 ## Choosing Your Approach
 
@@ -209,6 +259,8 @@ Your Mod's Script
 | Change how a game system works | Script override |
 | Add behavior to a game object | Script override |
 | React to game events | Autoload + signals, or script override |
+| Add translations or localization | Custom file loading + TranslationServer |
+| Ship config files, data tables, JSON | Custom file loading from your autoload |
 
 Most real mods mix these. The [Item Spawner walkthrough](Walkthrough-Item-Spawner) uses a scene-based autoload. The [ToDOnClock walkthrough](Walkthrough-ToDOnClock) uses autoload + script overrides with chaining.
 

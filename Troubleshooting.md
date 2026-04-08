@@ -18,10 +18,10 @@ Wrong:  MyMod/mod.txt, MyMod/mods/, ...
 Check the log: `%AppData%\Road to Vostok Demo\logs\godot.log`
 
 Usual suspects:
-- Backslash paths in the ZIP; Godot silently fails. Re-pack with 7-Zip
-- Script extends a path that doesn't exist anymore; the game updated and something moved
+- Backslash paths in the ZIP. Godot silently fails. Re-pack with 7-Zip
+- Script extends a path that doesn't exist anymore. The game updated and something moved
 - You replaced `Database.gd` and a `preload()` path doesn't resolve
-- Two mods overriding the same `class_name` script; [engine bug #83542](https://github.com/godotengine/godot/issues/83542)
+- Two mods overriding the same `class_name` script ([engine bug #83542](https://github.com/godotengine/godot/issues/83542)
 
 ### Script override does nothing
 
@@ -34,7 +34,7 @@ Usual suspects:
 3. Is your `extends` path right? Must be the full `res://` path:
    ```gdscript
    extends "res://Scripts/Weapon.gd"    # right
-   extends Weapon                         # wrong; class_name
+   extends Weapon                         # wrong, uses class_name
    ```
 4. Is another mod winning the conflict? Check `modloader_conflicts.txt`
 
@@ -54,7 +54,7 @@ func _process(delta):
 
 ### Tooltip works in inventory but not when looking at items
 
-RTV has two tooltip systems; `Pickup.UpdateTooltip()` for inventory, `HUD._physics_process()` for looking at world items. You need to override both. The [ToDOnClock walkthrough](Walkthrough-ToDOnClock) has a working example.
+RTV has two tooltip systems. `Pickup.UpdateTooltip()` for inventory, `HUD._physics_process()` for looking at world items. You need to override both. The [ToDOnClock walkthrough](Walkthrough-ToDOnClock) has a working example.
 
 ### Game updated and mod broke
 
@@ -66,38 +66,17 @@ RTV has two tooltip systems; `Pickup.UpdateTooltip()` for inventory, `HUD._physi
 
 ### Works alone but crashes with other mods
 
-Check `modloader_conflicts.txt` for `SCRIPT CONFLICT` (two mods claiming the same path; hard conflict), `CHAIN BROKEN` (someone's not calling `super()`), or `DATABASE OVERRIDE` (preload timing issue). `CHAIN BROKEN` means someone needs to add `super()` calls. `SCRIPT CONFLICT` means the mods are fundamentally incompatible unless one gets redesigned.
-
-### ZIP has backslash paths
-
-Windows tools sometimes write `mods\MyMod\Main.gd` instead of `mods/MyMod/Main.gd`. Godot needs forward slashes. Re-pack with 7-Zip.
+Check `modloader_conflicts.txt` for `SCRIPT CONFLICT` (two mods claiming the same path, hard conflict), `CHAIN BROKEN` (someone's not calling `super()`), or `DATABASE OVERRIDE` (preload timing issue). `CHAIN BROKEN` means someone needs to add `super()` calls. `SCRIPT CONFLICT` means the mods are fundamentally incompatible unless one gets redesigned.
 
 ## FAQ
 
-### Do I need to replace the whole game PCK to make a mod?
+### Do I need to replace the game's PCK or package my mod as a PCK?
 
-No! This is a really common misconception. You do **not** copy or replace the game's `.pck` file. That file is huge because it contains the entire game. Your mod should only contain the specific files you're changing.
-
-For example, if you're making a translation mod, you don't need to repackage the whole game with your translated files. Instead, you just put the translated files into a small `.zip` or `.vmz` at the same `res://` paths as the originals. When the mod loader mounts your zip, your files override just those specific resources. Everything else still loads from the game's original PCK untouched.
-
-```
-❌ Wrong approach (huge file):
-   Copy the entire game PCK, edit it, redistribute a 2GB+ file
-
-✅ Right approach (tiny file):
-   MyTranslationMod.zip
-   ├── mod.txt
-   └── translations/
-       └── messages.en.translation    ← only the files you changed
-```
-
-Your mod zip only needs to contain the files you're actually modifying or adding. A translation mod, a script mod, a texture swap, whatever it is, the zip is usually a few KB to a few MB at most. The mod loader handles layering your changes on top of the base game at runtime.
-
-See [Core Concepts](Core-Concepts) for how this layering works, or [Modding Techniques](Modding-Techniques) for specific examples.
+No. Your mod is a `.zip` (or `.vmz`) containing only the files you're adding or changing. The mod loader mounts it at runtime and layers your files on top of the base game. You don't touch the game's PCK. See [Core Concepts](Core-Concepts) for how this works and [Modding Techniques](Modding-Techniques) for loading custom files at runtime.
 
 ### Can I use class_name in my scripts?
 
-In your own mod scripts, yes; but know that `class_name` scripts can only be overridden once in Godot 4 ([bug #83542](https://github.com/godotengine/godot/issues/83542)). If you give your scripts a `class_name`, other mods can't override them.
+In your own mod scripts, yes, but know that `class_name` scripts can only be overridden once in Godot 4 ([bug #83542](https://github.com/godotengine/godot/issues/83542)). If you give your scripts a `class_name`, other mods can't override them.
 
 ### Can I add new scenes or resources?
 
@@ -117,7 +96,7 @@ The mod loader targets Windows. The core Godot techniques (PCK mounting, script 
 
 ### Where are mod settings saved?
 
-`%AppData%\Road to Vostok Demo\mod_config.cfg`; stores which mods are enabled and their priorities.
+`%AppData%\Road to Vostok Demo\mod_config.cfg`. It stores which mods are enabled and their priorities.
 
 ### Can I use C#?
 
@@ -140,7 +119,7 @@ var weapon = load("res://Scripts/Weapon.gd")
 print(weapon.resource_path)
 ```
 
-**The conflict report** at `%AppData%\Road to Vostok Demo\modloader_conflicts.txt` is the single most useful debugging tool. Load order, file conflicts, chain analysis, warnings; it's all in there.
+**The conflict report** at `%AppData%\Road to Vostok Demo\modloader_conflicts.txt` is the single most useful debugging tool. Load order, file conflicts, chain analysis, warnings. It's all in there.
 
 ## What Next?
 

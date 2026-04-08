@@ -6,7 +6,7 @@ RTV runs on the Godot Engine, and the dev has said he'll never encrypt the game 
 
 **Just want to play with mods?** [Getting Started](Getting-Started) has you set up in about 5 minutes. Download, drop files in a folder, play.
 
-**Want to make mods?** A basic mod is just a zip file with a text config and a GDScript file. Seriously, that's it. You don't replace the game's PCK or copy the whole game. Your mod is a small zip with only the files you're changing, and the mod loader layers them on top of the base game at runtime. No special tools required, no massive builds, no SDK. You can have your first working mod in an afternoon.
+**Want to make mods?** A mod is just a zip file with your files in it. The mod loader layers your zip on top of the base game at runtime, so you only ship what you're changing or adding. No special tools, no massive builds, no SDK. A simple mod can be put together in an afternoon.
 
 ---
 
@@ -23,7 +23,7 @@ RTV runs on the Godot Engine, and the dev has said he'll never encrypt the game 
 |------|-------------|
 | [Core Concepts](Core-Concepts) | Virtual filesystem, resource packs, `take_over_path()`, autoloads, preload timing |
 | [Mod Structure](Mod-Structure) | File layout, `mod.txt` format, packaging |
-| [Modding Techniques](Modding-Techniques) | Asset replacement, autoloads, script overrides; with real code |
+| [Modding Techniques](Modding-Techniques) | Asset replacement, autoloads, script overrides, with real code |
 
 ### Compatibility & Publishing
 | Page | What's in it |
