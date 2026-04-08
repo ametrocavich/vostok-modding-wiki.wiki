@@ -201,7 +201,7 @@ Your Mod's Script
 
 ## Technique 4: Loading Custom Files at Runtime
 
-Once the mod loader mounts your zip, every file inside it is accessible through normal `res://` paths. This isn't limited to scripts and scenes. You can ship any file in your mod and read it at runtime: JSON configs, translation data, CSV tables, custom resources, whatever you need.
+Once the mod loader mounts your zip, every file inside it is accessible through normal `res://` paths. This isn't limited to scripts and scenes. You can ship data files in your mod and read them at runtime from your autoload.
 
 ### Reading a data file
 
@@ -218,23 +218,9 @@ var data = JSON.parse_string(json_text)
 ### Loading a Godot resource
 
 ```gdscript
-# .tres, .translation, .theme, etc. all work the same way
+# .tres, .theme, etc.
 var my_resource = load("res://mods/MyMod/custom_data.tres")
 ```
-
-### Adding translations
-
-Godot has a built-in `TranslationServer` that handles localization. If your mod ships `.translation` or `.po` files, you can register them at runtime:
-
-```gdscript
-extends Node
-
-func _ready():
-    var translation = load("res://mods/MyTranslation/messages.zh.translation")
-    TranslationServer.add_translation(translation)
-```
-
-Any game code that uses Godot's `tr()` function for its strings will pick up your translations automatically. For strings that are hardcoded in scripts (not going through `tr()`), you'd need to override those specific scripts using the [take_over_path pattern](#technique-3-script-overrides-take_over_path) to swap in translated text.
 
 ### Writing to user space
 
@@ -247,7 +233,7 @@ file.store_string(JSON.stringify(my_settings))
 file.close()
 ```
 
-The key idea is that once your zip is mounted, the files inside are first-class citizens in Godot's filesystem. You don't need PCK files or special export tools. Just put your files in the zip, and `load()` or `FileAccess.open()` them from their `res://` path.
+The key idea: once your zip is mounted, the files inside are first-class citizens in Godot's filesystem. You don't need PCK files or special export tools. Put your files in the zip and `load()` or `FileAccess.open()` them from their `res://` path.
 
 ## Choosing Your Approach
 
@@ -259,7 +245,6 @@ The key idea is that once your zip is mounted, the files inside are first-class 
 | Change how a game system works | Script override |
 | Add behavior to a game object | Script override |
 | React to game events | Autoload + signals, or script override |
-| Add translations or localization | Custom file loading + TranslationServer |
 | Ship config files, data tables, JSON | Custom file loading from your autoload |
 
 Most real mods mix these. The [Item Spawner walkthrough](Walkthrough-Item-Spawner) uses a scene-based autoload. The [ToDOnClock walkthrough](Walkthrough-ToDOnClock) uses autoload + script overrides with chaining.
