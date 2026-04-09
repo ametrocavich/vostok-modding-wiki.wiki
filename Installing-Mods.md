@@ -6,7 +6,7 @@ You don't need to know anything about modding to play with mods. This page gets 
 
 1. Download the latest Metro Mod Loader release from [ModWorkshop](https://modworkshop.net/mod/55623). You'll get two files: `override.cfg` and `modloader.gd`
 2. Put `override.cfg` in your game install folder. Right-click Road to Vostok in Steam → Manage → Browse local files, and drop it next to the game .exe
-3. Put `modloader.gd` in `%APPDATA%/Road to Vostok Demo/`. Hit Win+R and paste that path
+3. Put `modloader.gd` in `%APPDATA%/Road to Vostok/`. Hit Win+R and paste that path
 
 That's it. The mod loader is installed.
 
