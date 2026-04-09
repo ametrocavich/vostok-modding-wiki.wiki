@@ -15,7 +15,7 @@ That's it. The mod loader is installed.
 Make a folder called `mods` in the game install directory (same place you put `override.cfg`):
 
 ```
-Road to Vostok Demo/
+Road to Vostok/
 ├── override.cfg
 ├── Road to Vostok.exe
 ├── Road to Vostok.pck
@@ -42,6 +42,6 @@ Your enable/disable and priority settings are saved automatically, so you don't 
 
 ## If Something Goes Wrong
 
-Check the log at `%APPDATA%/Road to Vostok Demo/logs/godot.log` for error messages. The [Troubleshooting](Troubleshooting) page covers the common issues.
+Check the log at `%APPDATA%/Road to Vostok/logs/godot.log` for error messages. The [Troubleshooting](Troubleshooting) page covers the common issues.
 
 To disable all mods quickly, just remove `override.cfg` from the game folder. The game will start normally without the mod loader.
