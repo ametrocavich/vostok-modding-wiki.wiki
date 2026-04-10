@@ -39,7 +39,7 @@ CLI alternative if you want to script things or just prefer the terminal.
 2. Open Godot, click Import, find your decompiled folder, open `project.godot`
 3. First open takes a while. The editor re-imports all the textures and mip-maps
 
-You can't actually run the game from the editor (it'll crash), but you can poke around the scene trees, read scripts, and inspect resources. Think of it as a research tool.
+You can poke around the scene trees, read scripts, and inspect resources. You can also try running the game from the editor — it generally works, though games with GDExtension dependencies (like Steam integration) may throw errors or crash if those native plugins aren't set up for the editor. Think of it primarily as a research tool.
 
 ## Files Worth Looking At
 
