@@ -50,8 +50,8 @@ Everything you need to decompile, build, test, and publish Vostok mods.
 ### Game Install
 ```
 C:\Program Files (x86)\Steam\steamapps\common\Road to Vostok\
-├── Road to Vostok.pck         ← decompile this
-├── Road to Vostok.exe
+├── RTV.pck                    ← decompile this
+├── RTV.exe
 ├── override.cfg               ← mod loader config (you put this here)
 ├── modloader.gd               ← mod loader script (you put this here)
 └── mods/                      ← mod archives go here

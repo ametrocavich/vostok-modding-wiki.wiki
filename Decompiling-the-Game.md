@@ -19,7 +19,7 @@ This is what most people use. It's a GUI app that handles extraction and decompi
 CLI alternative if you want to script things or just prefer the terminal.
 
 - **Download:** [github.com/hhyyrylainen/GodotPckTool](https://github.com/hhyyrylainen/GodotPckTool)
-- `godotpcktool "C:\path\to\Road to Vostok Demo.pck" --action extract --output "C:\path\to\output"`
+- `godotpcktool "C:\path\to\RTV.pck" --action extract --output "C:\path\to\output"`
 - Extracts files but doesn't decompile GDScript bytecode; you'll get `.gdc` files. Use GDRE Tools to convert those.
 
 ## Walkthrough: Full Recovery
@@ -28,7 +28,7 @@ CLI alternative if you want to script things or just prefer the terminal.
 2. Go to **RE Tools > Recover project...**
 3. Point it at the game's `.pck`:
    ```
-   C:\Program Files (x86)\Steam\steamapps\common\Road to Vostok Demo\Road to Vostok Demo.pck
+   C:\Program Files (x86)\Steam\steamapps\common\Road to Vostok\RTV.pck
    ```
 4. Pick **Full Recovery**
 5. Choose an output folder and let it run

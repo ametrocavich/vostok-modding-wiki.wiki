@@ -18,8 +18,8 @@ Make a folder called `mods` in the game install directory (same place you put th
 Road to Vostok/
 ├── override.cfg
 ├── modloader.gd
-├── Road to Vostok.exe
-├── Road to Vostok.pck
+├── RTV.exe
+├── RTV.pck
 └── mods/                 ← make this
 ```
 
