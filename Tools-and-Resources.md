@@ -49,19 +49,20 @@ Everything you need to decompile, build, test, and publish Vostok mods.
 
 ### Game Install
 ```
-C:\Program Files (x86)\Steam\steamapps\common\Road to Vostok Demo\
-├── Road to Vostok Demo.pck    ← decompile this
-├── Road to Vostok Demo.exe
+C:\Program Files (x86)\Steam\steamapps\common\Road to Vostok\
+├── Road to Vostok.pck         ← decompile this
+├── Road to Vostok.exe
 ├── override.cfg               ← mod loader config (you put this here)
+├── modloader.gd               ← mod loader script (you put this here)
 └── mods/                      ← mod archives go here
 ```
 
 ### User Data
 ```
-%AppData%\Road to Vostok Demo\
-├── modloader.gd               ← mod loader script (you put this here)
-├── mod_config.cfg              ← which mods are enabled (auto-generated)
-├── modloader_conflicts.txt     ← compatibility report (auto-generated)
+%AppData%\Road to Vostok\
+├── mod_config.cfg              ← profiles, enabled mods, priorities (auto-generated)
+├── modloader_conflicts.txt     ← conflict report (Developer Mode only)
+├── modloader_hooks/            ← hook pack cache (regenerated each launch)
 └── logs/
     └── godot.log              ← print() output and errors
 ```

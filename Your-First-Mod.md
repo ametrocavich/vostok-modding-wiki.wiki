@@ -73,7 +73,7 @@ If you're using 7-Zip: select both items, right-click, 7-Zip → Add to archive,
 2. Launch Road to Vostok
 3. The mod loader UI appears. You should see "Hello World" in the list
 4. Check the box to enable it, hit Launch
-5. Once the game loads to the main menu, open the log file at `%APPDATA%/Road to Vostok Demo/logs/godot.log`
+5. Once the game loads to the main menu, open the log file at `%APPDATA%/Road to Vostok/logs/godot.log`
 6. Search for `[HelloWorld]`. You should see:
 
 ```

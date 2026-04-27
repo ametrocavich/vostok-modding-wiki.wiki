@@ -15,7 +15,7 @@ Wrong:  MyMod/mod.txt, MyMod/mods/, ...
 
 ### Game crashes on startup with mods
 
-Check the log: `%AppData%\Road to Vostok Demo\logs\godot.log`
+Check the log: `%AppData%\Road to Vostok\logs\godot.log`
 
 Usual suspects:
 - Backslash paths in the ZIP. Godot silently fails. Re-pack with 7-Zip
@@ -96,7 +96,7 @@ The mod loader targets Windows. The core Godot techniques (PCK mounting, script 
 
 ### Where are mod settings saved?
 
-`%AppData%\Road to Vostok Demo\mod_config.cfg`. It stores which mods are enabled and their priorities.
+`%AppData%\Road to Vostok\mod_config.cfg`. It stores which mods are enabled and their priorities.
 
 ### Can I use C#?
 
@@ -104,7 +104,7 @@ RTV uses the standard (non-.NET) Godot 4 build. GDScript only.
 
 ## Debug Tricks
 
-**Print debugging**: `print()` output goes to `%AppData%\Road to Vostok Demo\logs\godot.log`
+**Print debugging**: `print()` output goes to `%AppData%\Road to Vostok\logs\godot.log`
 
 **Dump the scene tree:**
 ```gdscript
@@ -119,7 +119,7 @@ var weapon = load("res://Scripts/Weapon.gd")
 print(weapon.source_code.substr(0, 100))  # shows first 100 chars of the active script
 ```
 
-**The conflict report** at `%AppData%\Road to Vostok Demo\modloader_conflicts.txt` is the single most useful debugging tool. Load order, file conflicts, chain analysis, warnings. It's all in there.
+**The conflict report** at `%AppData%\Road to Vostok\modloader_conflicts.txt` is the single most useful debugging tool. Load order, file conflicts, chain analysis, warnings. It's all in there.
 
 ## What Next?
 

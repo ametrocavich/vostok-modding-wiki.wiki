@@ -88,7 +88,7 @@ Here's what happens when you launch the game with mods:
 ```
 1. Godot starts
 2. override.cfg tells Godot to autoload modloader.gd
-3. Mod loader UI appears (Mods / Compatibility / Updates tabs)
+3. Mod loader UI appears (Mods / Updates tabs)
 4. You click "Launch Game"
 5. For each enabled mod (by priority, then alphabetically):
    a. Mount the archive → files enter res://
